@@ -5,14 +5,14 @@ repository. Three formats, one content:
 
 | File | Use it with |
 |---|---|
-| [`SKILL.md`](SKILL.md) | Claude Code. Copy to `.claude/skills/holy-trinity-testing/SKILL.md` in your repository (or `~/.claude/skills/` for all of them). |
+| [`SKILL.md`](SKILL.md) | Claude Code. Copy to `.claude/skills/holy-trinity/SKILL.md` in your repository (or `~/.claude/skills/` for all of them). |
 | [`AGENTS-section.md`](AGENTS-section.md) | Any agent that reads `AGENTS.md`. Paste the section into that file. |
 | [`PROMPT.md`](PROMPT.md) | Anything else. Paste it into the conversation. |
 
 ## The easy way
 
 ```sh
-npx holy-trinity-testing agent
+npx holy-trinity agent
 ```
 
 writes all three into the current repository and appends a section describing
@@ -34,10 +34,10 @@ a marked block is added or replaced.
 
 ## Using it well
 
-- Give the agent shell access and the tools (`npx holy-trinity-testing doctor`
+- Give the agent shell access and the tools (`npx holy-trinity doctor`
   shows what is installed). Without the tools it can still write models, but
   it cannot check them, and the skill tells it to say so.
-- Point it at a surface: "apply holy-trinity-testing to the commit path in
+- Point it at a surface: "apply holy-trinity to the commit path in
   `src/storage`". An agent asked to "verify the codebase" will spread thin.
 - Read the model yourself. It is short by design. An agent can write a model
   that is green because it is too weak; the negative control is your check

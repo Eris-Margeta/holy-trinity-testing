@@ -105,7 +105,7 @@ byte, not only at record boundaries.
 ## 6. The gate
 
 ```sh
-npx holy-trinity-testing check
+npx holy-trinity check
 ```
 
 ```

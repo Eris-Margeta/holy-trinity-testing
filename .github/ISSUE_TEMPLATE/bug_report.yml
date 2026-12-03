@@ -31,5 +31,5 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: Paste the output of `npx holy-trinity-testing --version` and `npx holy-trinity-testing doctor`, plus your OS.
+      description: Paste the output of `npx holy-trinity --version` and `npx holy-trinity doctor`, plus your OS.
       render: text

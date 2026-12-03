@@ -2,7 +2,7 @@
 
 ## What is in scope
 
-The `holy-trinity-testing` CLI (`packages/cli`): it reads files in the
+The `holy-trinity` CLI (`packages/cli`): it reads files in the
 directory you point it at, writes scaffold files there, and runs `java`,
 `lean` and `bend` on specification files listed in `expected.tsv`.
 

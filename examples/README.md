@@ -39,7 +39,7 @@ The outputs in the READMEs were produced with:
 | Bend 2 | 2.0.40, run on Bun 1.4.5 | <https://github.com/HigherOrderCO/Bend>, tag `v2.0.40` |
 | Python | 3.9 or newer | for the implementations and tests |
 
-`npx holy-trinity-testing doctor` tells you which of these you have.
+`npx holy-trinity doctor` tells you which of these you have.
 
 The TLC commands below assume `tla2tools.jar` is in the example's `spec/`
 directory or that you replace the path. State counts are deterministic for

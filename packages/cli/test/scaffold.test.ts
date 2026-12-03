@@ -153,8 +153,8 @@ test("agent writes a tailored skill, a prompt, and merges AGENTS.md", () => {
   try {
     const { code } = run(["agent", "--cwd", root]);
     assert.equal(code, 0);
-    const skill = readFileSync(join(root, ".claude/skills/holy-trinity-testing/SKILL.md"), "utf8");
-    assert.match(skill, /^---\nname: holy-trinity-testing\ndescription: /);
+    const skill = readFileSync(join(root, ".claude/skills/holy-trinity/SKILL.md"), "utf8");
+    assert.match(skill, /^---\nname: holy-trinity\ndescription: /);
     assert.match(skill, /## This repository/);
     assert.match(skill, /`src\/storage` \(strong/);
     assert.match(skill, /Test command: `cargo test`/);

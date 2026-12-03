@@ -110,7 +110,7 @@ Replay.bend	-	green
 ```
 
 The row flips from `cex:` to `green` (and the control row is added) **in the
-same commit as the fix**. CI runs `npx holy-trinity-testing check`; any
+same commit as the fix**. CI runs `npx holy-trinity check`; any
 mismatch fails, in either direction. See [ci.md](ci.md).
 
 ## 9. Negative controls

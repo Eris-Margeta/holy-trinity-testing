@@ -98,7 +98,7 @@ configs stay forever as negative controls: if someone "simplifies" the model
 until it can no longer find the bug, the gate fails.
 
 ```sh
-npx holy-trinity-testing check
+npx holy-trinity check
 ```
 
 ```

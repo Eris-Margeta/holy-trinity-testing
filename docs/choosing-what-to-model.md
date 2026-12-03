@@ -70,7 +70,7 @@ Things worth a second look when you read a codebase:
   the code that does the work;
 - a comment that says "this cannot happen".
 
-`npx holy-trinity-testing init --dry-run` scans a repository for the textual
+`npx holy-trinity init --dry-run` scans a repository for the textual
 versions of these signals and ranks directories. It is a keyword scan: it
 finds where to look, and it can be wrong in both directions. Use `--area` to
 add what it missed.

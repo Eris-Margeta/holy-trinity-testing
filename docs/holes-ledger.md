@@ -81,7 +81,7 @@ The first line after the heading is the status line: `**OPEN**`,
 
 ## The consistency check
 
-`npx holy-trinity-testing check` reads `HOLES.md` next to `expected.tsv` and
+`npx holy-trinity check` reads `HOLES.md` next to `expected.tsv` and
 fails when:
 
 - an index row has no entry, or an entry has no index row;

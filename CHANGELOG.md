@@ -19,7 +19,7 @@ First public release.
   control, buggy implementation, failing test and fix:
   `wal-fsync-order`, `lease-fencing`, `plan-apply-gc` (TLA+),
   `bank-transfer` (Lean 4), `wal-replay` (Bend 2).
-- **CLI** `holy-trinity-testing` (alias `htt`), Node 18+, no runtime
+- **CLI** `holy-trinity` (installed commands `trinity`, `holy-trinity`), Node 18+, no runtime
   dependencies:
   - `init`: per-directory fit assessment with reasons; scaffolds `trinity/`
     (`PLAN.md`, `HOLES.md`, `expected.tsv`, starter TLA+/Lean/Bend 2

@@ -31,11 +31,11 @@ Paths are relative to the file. A mismatch in **either direction** fails:
 ## The command
 
 ```sh
-npx holy-trinity-testing check                 # trinity/expected.tsv, or ./expected.tsv
-npx holy-trinity-testing check --dir specs     # another directory
-npx holy-trinity-testing check --only tla      # one tool
-npx holy-trinity-testing check --skip-missing  # rows whose tool is absent become SKIP
-npx holy-trinity-testing check --dry-run       # print the commands, run nothing
+npx holy-trinity check                 # trinity/expected.tsv, or ./expected.tsv
+npx holy-trinity check --dir specs     # another directory
+npx holy-trinity check --only tla      # one tool
+npx holy-trinity check --skip-missing  # rows whose tool is absent become SKIP
+npx holy-trinity check --dry-run       # print the commands, run nothing
 ```
 
 Exit code 0 when every row reports what is expected and `HOLES.md` (if
@@ -88,7 +88,7 @@ jobs:
             | sh -s -- -y --default-toolchain "leanprover/lean4:${LEAN_VERSION}"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Trinity gate
-        run: npx --yes holy-trinity-testing check --skip-missing
+        run: npx --yes holy-trinity check --skip-missing
 ```
 
 Other CI systems need the same four things: a JRE, the pinned jar, the pinned

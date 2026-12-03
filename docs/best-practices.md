@@ -103,7 +103,7 @@ it as a `_Gap` config that reports its counter-example, and say so in the
 ledger. Do not delete what you decided to live with.
 
 **23. Generate or check the holes index.** Ours went stale: entries marked
-fixed, the index still saying open. `npx holy-trinity-testing check` compares
+fixed, the index still saying open. `npx holy-trinity check` compares
 the two.
 
 **24. Tie executable models to the code with a prediction table.** The model

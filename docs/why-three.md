@@ -95,5 +95,5 @@ Start with the one that matches your risk:
 - a decision rule you are not sure of → Lean;
 - recovery or reporting logic you want pinned against a model → Bend 2.
 
-`npx holy-trinity-testing check --skip-missing` runs whatever is installed.
+`npx holy-trinity check --skip-missing` runs whatever is installed.
 One tool applied carefully beats three applied for show.

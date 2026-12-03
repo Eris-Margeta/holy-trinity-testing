@@ -1,4 +1,4 @@
-# holy-trinity-testing
+# holy-trinity
 
 **Your tests check the orders you thought of. The bugs live in the ones you didn't.**
 
@@ -10,14 +10,14 @@ The method, the examples and the reasoning are in the repository:
 **<https://github.com/Eris-Margeta/holy-trinity-testing>**
 
 ```sh
-npx holy-trinity-testing init      # assess fit, scaffold trinity/
-npx holy-trinity-testing doctor    # which tools are installed, how to get the rest
-npx holy-trinity-testing agent     # skill + AGENTS.md section + prompt for your coding agent
-npx holy-trinity-testing check     # run the gate
+npx holy-trinity init      # assess fit, scaffold trinity/
+npx holy-trinity doctor    # which tools are installed, how to get the rest
+npx holy-trinity agent     # skill + AGENTS.md section + prompt for your coding agent
+npx holy-trinity check     # run the gate
 ```
 
 Node 18 or newer. No runtime dependencies, no network access, no telemetry.
-Short alias when installed: `htt`.
+Installed command: `trinity` (also `holy-trinity`).
 
 We make no promises about what you will find. Results depend on what you model
 and how faithfully.
@@ -78,7 +78,7 @@ what the scan found in *this* repository:
 
 | File | For |
 |---|---|
-| `.claude/skills/holy-trinity-testing/SKILL.md` | Claude Code |
+| `.claude/skills/holy-trinity/SKILL.md` | Claude Code |
 | `AGENTS.md` | any agent that reads it; merged into a marked block, the rest of the file is untouched |
 | `trinity/AGENT-PROMPT.md` | paste into anything else |
 

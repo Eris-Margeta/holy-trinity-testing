@@ -90,7 +90,7 @@ Model checking completed. No error has been found.
 ## 6. The gate
 
 ```sh
-npx holy-trinity-testing check
+npx holy-trinity check
 ```
 
 ```

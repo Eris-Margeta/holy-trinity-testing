@@ -101,7 +101,7 @@ OK
 ## 5. The gate
 
 ```sh
-npx holy-trinity-testing check
+npx holy-trinity check
 ```
 
 ```

@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { candidates, type Detection } from "./detect.js";
 import { readTemplate, type PlannedFile } from "./scaffold.js";
 
-export const START = "<!-- holy-trinity-testing:start -->";
-export const END = "<!-- holy-trinity-testing:end -->";
+export const START = "<!-- holy-trinity:start -->";
+export const END = "<!-- holy-trinity:end -->";
 
 export type AgentTarget = "claude" | "agents-md" | "prompt";
 export const ALL_TARGETS: AgentTarget[] = ["claude", "agents-md", "prompt"];
@@ -14,13 +14,13 @@ export function repositorySection(d: Detection, hasTrinityDir: boolean): string 
   const lines = [
     "## This repository",
     "",
-    "Written by `holy-trinity-testing agent` from a keyword scan. It is a hint about",
+    "Written by `holy-trinity agent` from a keyword scan. It is a hint about",
     "where to look, not an assessment. Read the code before acting on it.",
     "",
     `- Languages: ${d.languages.map((l) => l.name).join(", ") || "not recognised"}`,
     `- Frameworks: ${d.frameworks.join(", ") || "none recognised"}`,
     `- Test command: ${d.testCommand ? `\`${d.testCommand}\`` : "not detected; find it before writing the failing test"}`,
-    `- \`trinity/\` directory: ${hasTrinityDir ? "present; read PLAN.md and HOLES.md first" : "absent; run `npx holy-trinity-testing init` if the fit is confirmed"}`,
+    `- \`trinity/\` directory: ${hasTrinityDir ? "present; read PLAN.md and HOLES.md first" : "absent; run `npx holy-trinity init` if the fit is confirmed"}`,
   ];
   const picked = candidates(d);
   if (picked.length === 0) {
@@ -63,7 +63,7 @@ export function planAgent(root: string, d: Detection, targets: AgentTarget[] = A
   const merged: PlannedFile[] = [];
   if (targets.includes("claude")) {
     files.push({
-      path: ".claude/skills/holy-trinity-testing/SKILL.md",
+      path: ".claude/skills/holy-trinity/SKILL.md",
       content: `${readTemplate("SKILL.md").replace(/\s*$/, "")}\n\n${section}`,
     });
   }

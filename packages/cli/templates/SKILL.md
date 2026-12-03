@@ -1,5 +1,5 @@
 ---
-name: holy-trinity-testing
+name: holy-trinity
 description: Find bugs that tests rarely reach (interleavings, crashes mid-operation, retries, boundary rules) by modelling the risky part of a codebase in TLA+, proving its decision rules in Lean 4, and replaying executable Bend 2 models against the real code. Use when the user asks to verify, harden or formally check storage, database, queue, ledger, lease/lock, replication or two-phase code, or asks whether formal methods fit their repository. Assesses fit first and says so plainly when the code is not a good fit.
 ---
 
@@ -19,7 +19,7 @@ how faithfully. Say so when you report.
 
 ## Step 0: assess fit before doing anything
 
-Read the code first. Run `npx holy-trinity-testing init --dry-run` if Node is
+Read the code first. Run `npx holy-trinity init --dry-run` if Node is
 available: it prints a per-directory keyword scan. Treat it as a hint.
 
 **Good fit**: a place where a crash, a retry, a second process or an ordering
@@ -105,15 +105,15 @@ comment ("trinity H-01"). Show the user the failing output.
 
 5. Record the hole in `trinity/HOLES.md`: index row plus entry (property,
    trace, reality check, test, fix, model). Keep index and entry in step.
-6. Run `npx holy-trinity-testing check`. It fails when any row reports
+6. Run `npx holy-trinity check`. It fails when any row reports
    something other than expected, in either direction.
 
 ## Commands
 
 ```sh
-npx holy-trinity-testing doctor              # which tools are installed, how to get them
-npx holy-trinity-testing init                # assess fit, scaffold trinity/
-npx holy-trinity-testing check               # run the gate (expected.tsv + HOLES.md)
+npx holy-trinity doctor              # which tools are installed, how to get them
+npx holy-trinity init                # assess fit, scaffold trinity/
+npx holy-trinity check               # run the gate (expected.tsv + HOLES.md)
 
 # The tools directly:
 java -cp tla2tools.jar tlc2.TLC -config Model.cfg Model.tla

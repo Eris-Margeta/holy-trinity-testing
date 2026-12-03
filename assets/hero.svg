@@ -74,6 +74,6 @@
   </g>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17">
     <text x="472" y="286" fill="#8f99c2"><tspan fill="#7aa2ff">model</tspan> every interleaving  ·  <tspan fill="#c4a7ff">prove</tspan> every input  ·  <tspan fill="#5eead4">replay</tspan> on real code</text>
-    <text x="472" y="336" fill="#5c6690">$ <tspan fill="#d7dcf5">npx holy-trinity-testing init</tspan></text>
+    <text x="472" y="336" fill="#5c6690">$ <tspan fill="#d7dcf5">npx holy-trinity init</tspan></text>
   </g>
 </svg>

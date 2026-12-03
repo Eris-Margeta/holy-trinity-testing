@@ -1,5 +1,5 @@
 # Runs the trinity gate: every row of trinity/expected.tsv must report exactly
-# what the file says. Scaffolded by holy-trinity-testing; edit freely.
+# what the file says. Scaffolded by holy-trinity; edit freely.
 name: trinity
 
 on:
@@ -45,4 +45,4 @@ jobs:
       # Bend 2 is young and not installed here. Rows that need it are reported
       # as SKIP by --skip-missing. Add an install step when you pin a version.
       - name: Trinity gate
-        run: npx --yes holy-trinity-testing check --skip-missing
+        run: npx --yes holy-trinity check --skip-missing

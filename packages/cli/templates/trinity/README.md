@@ -2,7 +2,7 @@
 
 Models and proofs for the parts of this repository where the order of events, a
 crash, or a retry can change what a caller was promised. Scaffolded by
-[holy-trinity-testing](https://github.com/Eris-Margeta/holy-trinity-testing).
+[holy-trinity](https://github.com/Eris-Margeta/holy-trinity-testing).
 
 | Path | What it is |
 |---|---|
@@ -16,8 +16,8 @@ crash, or a retry can change what a caller was promised. Scaffolded by
 ## Run
 
 ```sh
-npx holy-trinity-testing doctor    # which tools are installed
-npx holy-trinity-testing check     # run every row of expected.tsv
+npx holy-trinity doctor    # which tools are installed
+npx holy-trinity check     # run every row of expected.tsv
 ```
 
 `check` fails when a row reports something other than what `expected.tsv`

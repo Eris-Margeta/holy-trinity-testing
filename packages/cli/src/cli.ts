@@ -9,9 +9,9 @@ import { doctor, formatDoctor } from "./doctor.js";
 import { checkHoles } from "./holes.js";
 import { formatResults, planScaffold, writePlanned } from "./scaffold.js";
 
-const HELP = `holy-trinity-testing: TLA+, Lean and Bend2 applied to real code.
+const HELP = `holy-trinity: TLA+, Lean and Bend2 applied to real code.
 
-Usage: npx holy-trinity-testing <command> [options]      (short alias: htt)
+Usage: npx holy-trinity <command> [options]      (installed command: trinity)
 
 Commands
   init      Assess fit per directory, then scaffold trinity/ (PLAN.md, HOLES.md,
@@ -102,7 +102,7 @@ export function main(argv: string[], out: (s: string) => void = console.log): nu
       out("\nScaffold:");
       out(formatResults(writePlanned(root, planScaffold(root, d, areas), { dryRun, force }), dryRun));
       if (!dryRun) {
-        out("\nNext: read trinity/PLAN.md, then `npx holy-trinity-testing doctor` and `npx holy-trinity-testing agent`.");
+        out("\nNext: read trinity/PLAN.md, then `npx holy-trinity doctor` and `npx holy-trinity agent`.");
       }
       return 0;
     }

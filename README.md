@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Eris-Margeta/holy-trinity-testing/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Eris-Margeta/holy-trinity-testing?style=social"></a>
-  <a href="https://www.npmjs.com/package/holy-trinity-testing"><img alt="npm version" src="https://img.shields.io/npm/v/holy-trinity-testing"></a>
+  <a href="https://www.npmjs.com/package/holy-trinity"><img alt="npm version" src="https://img.shields.io/npm/v/holy-trinity"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/Eris-Margeta/holy-trinity-testing"></a>
   <a href="https://github.com/Eris-Margeta/holy-trinity-testing/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Eris-Margeta/holy-trinity-testing/actions/workflows/ci.yml/badge.svg"></a>
 </p>
@@ -33,7 +33,7 @@ This repository is three things:
   good fit and set the method up where it is.
 
 ```sh
-npx holy-trinity-testing init
+npx holy-trinity init
 ```
 
 We make no promises about what you will find. Results depend on what you
@@ -151,16 +151,16 @@ You need Node 18 or newer. The formal tools are installed separately, and
 
 ```sh
 # 1. Is this repository a good fit? Where? Then scaffold trinity/.
-npx holy-trinity-testing init
+npx holy-trinity init
 
 # 2. Which tools are installed (Java + TLC, Lean, Bend 2)? How do I get the rest?
-npx holy-trinity-testing doctor
+npx holy-trinity doctor
 
 # 3. Brief your coding agent: a tailored skill, an AGENTS.md section, a prompt.
-npx holy-trinity-testing agent
+npx holy-trinity agent
 
 # 4. Run the gate: every model must report exactly what expected.tsv says.
-npx holy-trinity-testing check
+npx holy-trinity check
 ```
 
 `init` reads your repository, scores each directory for the kind of code this
@@ -182,7 +182,7 @@ out of the box, and a CI workflow. If it finds nothing suitable it says
 **not a good fit** and writes nothing.
 
 Every command accepts `--dry-run`. Nothing is overwritten without `--force`.
-`htt` is a short alias. Details: [packages/cli](packages/cli/README.md).
+`trinity` is the installed command (`npm i -g holy-trinity`). Details: [packages/cli](packages/cli/README.md).
 
 Prefer to read first? Start with the
 [`wal-fsync-order`](examples/wal-fsync-order/) example: one small TLA+ model,
@@ -213,7 +213,7 @@ The [`skill/`](skill/) directory contains:
 - [`AGENTS-section.md`](skill/AGENTS-section.md): a section for `AGENTS.md`;
 - [`PROMPT.md`](skill/PROMPT.md): a prompt for any other agent.
 
-`npx holy-trinity-testing agent` writes all three into your repository, with a
+`npx holy-trinity agent` writes all three into your repository, with a
 section describing what the scan found there. The skill's first instruction is
 to assess fit and to say "not a good fit" when that is the answer.
 

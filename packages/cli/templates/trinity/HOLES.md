@@ -7,7 +7,7 @@ an entry: a fixed hole is the reason a negative control exists.
 Status: `open` (confirmed, not fixed) · `assumption` (holds only under an
 environment assumption that is not yet documented or enforced) · `fixed`.
 
-Keep the index in step with the entries: `npx holy-trinity-testing check`
+Keep the index in step with the entries: `npx holy-trinity check`
 fails when they disagree.
 
 ## Index

@@ -20,7 +20,7 @@ locks, replication, two-phase operations, idempotent payment or ledger flows.
 It is a poor fit for UI, plain CRUD, glue, and code that changes weekly. If
 nothing fits, answer "this is not a good fit", explain why in a few sentences,
 suggest what would serve better, and stop. If Node is available,
-`npx holy-trinity-testing init --dry-run` prints a keyword scan to help you
+`npx holy-trinity init --dry-run` prints a keyword scan to help you
 look; treat it as a hint.
 
 **If something fits, work one surface at a time:**
@@ -49,5 +49,5 @@ each hole with its trace, test and fix; what was skipped. A passing model means
 "no counter-example within these bounds for this abstraction". Do not claim
 more than that.
 
-Tools: `npx holy-trinity-testing doctor` shows what is installed and how to
+Tools: `npx holy-trinity doctor` shows what is installed and how to
 install the rest. Use the tools that are present; each is useful alone.
