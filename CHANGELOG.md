@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Whitepaper v2 - 2026-12-03
+
+- Related work now discusses Specula (Cheng et al., arXiv:2607.25333) and
+  TLA+ trace validation (Cirstea et al., arXiv:2404.16075; Howard et al.,
+  arXiv:2406.17455), and positions the method against them.
+- Footer marks the version: "v2, Dec. 2026". No other text changed.
+
 ## [0.1.1] - 2026-12-03
 
 Fixes from the first external user report: a user ran the CLI, the examples

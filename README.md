@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <strong>Whitepaper:</strong> <a href="paper/holy-trinity-whitepaper.pdf"><strong>Serving, deploying, and testing enterprise code in the generative AI era</strong> (PDF, 8 pages)</a>
+  <strong>Whitepaper:</strong> <a href="paper/holy-trinity-whitepaper.pdf"><strong>Serving, deploying, and testing enterprise code in the generative AI era</strong> (PDF, 8 pages, v2)</a>
 </p>
 
 # Holy Trinity Testing
