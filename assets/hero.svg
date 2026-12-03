@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Holy Trinity Testing</title>
+  <desc id="d">Three linked marks: a state graph for TLA+, a turnstile for Lean, a lambda for Bend2, joined in a triangle around a single counter-example dot.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151b33"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2ff"/>
+      <stop offset="0.5" stop-color="#c4a7ff"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- The banner carries its own background so it reads on light and dark themes. -->
+  <rect width="1200" height="420" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="20" fill="url(#grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- The trinity: three marks linked in a triangle -->
+  <g transform="translate(230 212)">
+    <path d="M0 -118 L112 76 L-112 76 Z" fill="none" stroke="url(#edge)" stroke-width="2.5" stroke-linejoin="round" stroke-opacity="0.9"/>
+    <path d="M0 -118 L0 10 M112 76 L0 10 M-112 76 L0 10" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+    <!-- centre: the counter-example -->
+    <circle r="9" cx="0" cy="10" fill="#ff6b81" filter="url(#glow)"/>
+    <circle r="18" cx="0" cy="10" fill="none" stroke="#ff6b81" stroke-opacity="0.35" stroke-width="1.5"/>
+
+    <!-- TLA+ : a small state graph -->
+    <g transform="translate(0 -118)">
+      <circle r="40" fill="#0f1630" stroke="#7aa2ff" stroke-width="2.5"/>
+      <g stroke="#7aa2ff" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <path d="M-15 10 L0 -14 L15 10"/>
+        <path d="M-15 10 H15" stroke-opacity="0.55"/>
+      </g>
+      <circle cx="0" cy="-14" r="5.5" fill="#7aa2ff"/>
+      <circle cx="-15" cy="10" r="5.5" fill="#7aa2ff"/>
+      <circle cx="15" cy="10" r="5.5" fill="#0f1630" stroke="#7aa2ff" stroke-width="2.2"/>
+    </g>
+
+    <!-- Lean : the turnstile, "is provable" -->
+    <g transform="translate(112 76)">
+      <circle r="40" fill="#0f1630" stroke="#c4a7ff" stroke-width="2.5"/>
+      <path d="M-11 -16 V16 M-11 0 H15" stroke="#c4a7ff" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Bend2 : lambda, an executable model -->
+    <g transform="translate(-112 76)">
+      <circle r="40" fill="#0f1630" stroke="#5eead4" stroke-width="2.5"/>
+      <path d="M-9 -17 L11 17 M1 0 L-11 17" stroke="#5eead4" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Labels under the marks -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" text-anchor="middle">
+    <text x="230" y="46" fill="#7aa2ff">TLA+</text>
+    <text x="342" y="352" fill="#c4a7ff">Lean</text>
+    <text x="118" y="352" fill="#5eead4">Bend2</text>
+  </g>
+
+  <!-- Wordmark -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <text x="470" y="150" font-size="60" font-weight="700" fill="#f4f6ff" letter-spacing="-1.5">Holy Trinity Testing</text>
+    <text x="472" y="204" font-size="25" fill="#b8c0e0">For the bugs your tests rarely reach.</text>
+    <rect x="472" y="236" width="64" height="3" rx="1.5" fill="url(#edge)"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17">
+    <text x="472" y="286" fill="#8f99c2"><tspan fill="#7aa2ff">model</tspan> every interleaving  ·  <tspan fill="#c4a7ff">prove</tspan> every input  ·  <tspan fill="#5eead4">replay</tspan> on real code</text>
+    <text x="472" y="336" fill="#5c6690">$ <tspan fill="#d7dcf5">npx holy-trinity-testing init</tspan></text>
+  </g>
+</svg>

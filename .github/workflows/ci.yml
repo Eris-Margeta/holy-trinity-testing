@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli:
+    name: CLI (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    defaults:
+      run:
+        working-directory: packages/cli
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Smoke test the built CLI
+        run: |
+          node dist/src/cli.js --version
+          node dist/src/cli.js init --cwd ../../examples --dry-run
+          node dist/src/cli.js doctor
+      - name: Package contents
+        run: npm pack --dry-run
+
+  examples:
+    name: Examples (TLA+, Lean, real-code tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TLA_VERSION: v1.7.4
+      LEAN_VERSION: v4.22.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the CLI
+        working-directory: packages/cli
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Fetch TLC (pinned)
+        run: |
+          mkdir -p "$HOME/.holy-trinity"
+          curl -fsSL -o "$HOME/.holy-trinity/tla2tools.jar" \
+            "https://github.com/tlaplus/tlaplus/releases/download/${TLA_VERSION}/tla2tools.jar"
+
+      - name: Install Lean (pinned)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "leanprover/lean4:${LEAN_VERSION}"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # Bend 2 is not installed here: its rows are reported as SKIP by run-all.sh.
+      # They were checked locally with Bend 2.0.40 (see examples/README.md).
+      - name: Run every example
+        run: examples/run-all.sh
+
+      - name: TLA+ and Lean rows must really have run
+        run: |
+          node packages/cli/dist/src/cli.js doctor --strict
+          for e in wal-fsync-order lease-fencing plan-apply-gc bank-transfer; do
+            node packages/cli/dist/src/cli.js check --cwd "examples/$e"
+          done
+
+      - name: The scaffold checks out of the box
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo/src/storage"
+          cp examples/wal-fsync-order/wal_fixed.py "$RUNNER_TEMP/demo/src/storage/wal.py"
+          node packages/cli/dist/src/cli.js init --cwd "$RUNNER_TEMP/demo" --scaffold-anyway
+          node packages/cli/dist/src/cli.js check --cwd "$RUNNER_TEMP/demo" --skip-missing

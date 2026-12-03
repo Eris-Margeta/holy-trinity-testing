@@ -1,0 +1,9 @@
+# The gate. One row per check, TAB separated:
+#   <spec file>	<config file or ->	green | cex:<InvariantOrLawName> | cex:*
+# green  = the tool must report no error.
+# cex:X  = the tool MUST report a counter-example for X (a negative control).
+# Paths are relative to this file. Run: npx holy-trinity-testing check
+tla/Starter.tla	tla/Starter.cfg	green
+tla/Starter.tla	tla/Starter_Broken.cfg	cex:AckedSurvivesCrash
+lean/Starter.lean	-	green
+bend/Starter.bend	-	green

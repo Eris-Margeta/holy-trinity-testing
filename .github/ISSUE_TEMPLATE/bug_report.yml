@@ -1,0 +1,35 @@
+name: Bug report
+description: The CLI, an example or a document does not behave as described.
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - CLI (init / doctor / agent / check)
+        - An example
+        - Documentation (a statement is wrong or overstated)
+        - Agent skill
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What you ran and what happened
+      description: Exact command and output. For a documentation issue, quote the sentence.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Paste the output of `npx holy-trinity-testing --version` and `npx holy-trinity-testing doctor`, plus your OS.
+      render: text

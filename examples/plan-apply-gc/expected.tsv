@@ -1,0 +1,2 @@
+spec/PlanApplyGc.tla	spec/PlanApplyGc.cfg	green
+spec/PlanApplyGc.tla	spec/PlanApplyGc_NoRevoke.cfg	cex:AckedNeverCollected

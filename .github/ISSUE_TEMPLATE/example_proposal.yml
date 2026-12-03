@@ -1,0 +1,37 @@
+name: Example proposal
+description: Propose a new runnable example (spec, buggy code, failing test, fix).
+labels: [example]
+body:
+  - type: input
+    id: promise
+    attributes:
+      label: The promise, in one sentence
+      placeholder: e.g. A message is never completed twice.
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: The bug
+      description: The sequence of events that breaks the promise, and why tests rarely reach it.
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - TLA+
+        - Lean 4
+        - Bend 2
+        - More than one
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: An example must
+      options:
+        - label: run with the pinned tool versions, with exact commands and real output in its README
+        - label: include a negative control (a broken variant that must fail)
+        - label: include a failing test for the buggy implementation and a fix

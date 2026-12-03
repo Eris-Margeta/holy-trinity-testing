@@ -1,0 +1,48 @@
+# Runs the trinity gate: every row of trinity/expected.tsv must report exactly
+# what the file says. Scaffolded by holy-trinity-testing; edit freely.
+name: trinity
+
+on:
+  pull_request:
+    paths:
+      - "trinity/**"
+      # Add the source paths your models describe, so a code change re-checks them:
+      # - "src/storage/**"
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TLA_VERSION: v1.7.4
+      LEAN_VERSION: v4.22.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch TLC (pinned)
+        run: |
+          mkdir -p "$HOME/.holy-trinity"
+          curl -fsSL -o "$HOME/.holy-trinity/tla2tools.jar" \
+            "https://github.com/tlaplus/tlaplus/releases/download/${TLA_VERSION}/tla2tools.jar"
+
+      - name: Install Lean (pinned)
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "leanprover/lean4:${LEAN_VERSION}"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      # Bend 2 is young and not installed here. Rows that need it are reported
+      # as SKIP by --skip-missing. Add an install step when you pin a version.
+      - name: Trinity gate
+        run: npx --yes holy-trinity-testing check --skip-missing

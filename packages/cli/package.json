@@ -1,0 +1,58 @@
+{
+  "name": "holy-trinity-testing",
+  "version": "0.1.0",
+  "description": "TLA+, Lean and Bend2 applied to real code: find the interleaving, crash and boundary bugs that tests rarely reach. Assess fit, scaffold a trinity/ directory, gate it in CI, brief your coding agent.",
+  "license": "MIT",
+  "author": "Eris Margeta",
+  "type": "module",
+  "bin": {
+    "holy-trinity-testing": "dist/src/cli.js",
+    "htt": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-skill.mjs",
+    "build": "node scripts/sync-skill.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eris-Margeta/holy-trinity-testing.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Eris-Margeta/holy-trinity-testing#readme",
+  "bugs": {
+    "url": "https://github.com/Eris-Margeta/holy-trinity-testing/issues"
+  },
+  "keywords": [
+    "tla+",
+    "tlaplus",
+    "lean",
+    "lean4",
+    "bend",
+    "formal-methods",
+    "model-checking",
+    "testing",
+    "verification",
+    "distributed-systems",
+    "databases",
+    "concurrency",
+    "crash-safety",
+    "ai-agents",
+    "agent-skill",
+    "cli"
+  ],
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.6.0"
+  }
+}

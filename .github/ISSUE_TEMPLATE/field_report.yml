@@ -1,0 +1,53 @@
+name: Field report
+description: You applied the method somewhere. Tell us how it went, good or bad.
+labels: [field-report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Negative reports are as welcome as positive ones: they sharpen the
+        "where it fits" guidance. Anonymise freely, and leave out anything
+        confidential.
+  - type: input
+    id: kind
+    attributes:
+      label: Kind of system
+      placeholder: e.g. job queue on PostgreSQL, embedded key-value store, payment ledger
+    validations:
+      required: true
+  - type: checkboxes
+    id: tools
+    attributes:
+      label: Tools used
+      options:
+        - label: TLA+
+        - label: Lean 4
+        - label: Bend 2
+  - type: textarea
+    id: modelled
+    attributes:
+      label: What you modelled, and the promise you checked
+    validations:
+      required: true
+  - type: textarea
+    id: found
+    attributes:
+      label: What it found (or did not)
+      description: Holes, corrected models, assumptions made explicit, or nothing.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What it cost
+      description: Rough time, what was hard, what you would do differently. Say "not measured" where that is the truth.
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Was it a good fit?
+      options:
+        - "Yes"
+        - Partly
+        - "No"
+    validations:
+      required: true

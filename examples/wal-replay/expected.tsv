@@ -1,0 +1,2 @@
+spec/WalReplay.bend	-	green
+spec/WalReplayBroken.bend	-	cex:torn_middle_stops_replay
