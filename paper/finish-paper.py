@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the soft reader edition from the clean PDF.
+"""Apply the paper finish to the TeX-built PDF (the whitepaper as published).
 
-Usage: python make-soft.py holy-trinity-whitepaper-clean.pdf holy-trinity-whitepaper.pdf
+Usage: python finish-paper.py <tex-built.pdf> holy-trinity-whitepaper.pdf
 
 Method (the same idea as the MDAAI soft paper: a paper-finish image per page with the
 real text, fonts and links on top):
 
-  * The clean PDF page content is kept as it is, but drawn invisibly (alpha 0 and text
+  * The TeX-built PDF page content is kept as it is, but drawn invisibly (alpha 0 and text
     render mode 3): the text, fonts and link annotations stay native, selectable,
     searchable, exactly aligned, and every link, reference and citation keeps working.
   * The visible ink is a 600 dpi render of the same page, very slightly softened like a

@@ -60,4 +60,4 @@ Language models now write a large share of new code and are also asked to write 
 
 - **Use of language models.** The paper states in its closing paragraph that language models were used in drafting. arXiv policy holds the author responsible for the whole content; a language model is not listed as an author.
 - **Position or review papers in cs.** arXiv moderates position and review papers in computer science more strictly. This paper reports a method and measurements from one project, with a cost model, so it is submitted as a research/experience paper. If moderators reclassify it or ask for more, answer through the submission's user-support link.
-- **The soft edition.** `../holy-trinity-whitepaper.pdf` (simulated print finish) is for readers and the repository. Do not upload it to arXiv; arXiv wants the TeX source.
+- **The repository PDF.** `../holy-trinity-whitepaper.pdf` (the published paper, with print finish) is for readers and the repository. Do not upload it to arXiv; arXiv wants the TeX source.
