@@ -1,4 +1,4 @@
-# MODELS: replay.py:replay_fixed at 728c6d7
+# MODELS: replay.py:replay_fixed at 83d6cb6
 # The prediction table: the model itself says what replay returns for each crash image.
 # `bend WalReplayTable.bend` prints one (records, state) pair per scenario. The gate row
 #   spec/WalReplayTable.bend  -  table:predictions.txt

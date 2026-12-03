@@ -1,4 +1,4 @@
-# MODELS: replay.py:replay_buggy at 728c6d7
+# MODELS: replay.py:replay_buggy at 83d6cb6
 # Replay of an append-only log over every crash prefix is prefix-consistent.
 # A crash leaves the first k records intact, optionally followed by one torn (partial) record.
 # replay() applies records until the first torn one and stops.
