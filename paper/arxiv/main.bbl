@@ -45,6 +45,21 @@ A.~F.~Hackett, J.~Rowe, and M.~A.~Kuppe.
 \newblock Understanding inconsistency in {Azure Cosmos DB} with {TLA+}.
 \newblock In \emph{IEEE/ACM 45th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)}, 2023.
 
+\bibitem{tracevalidation2024}
+H.~Cirstea, M.~A.~Kuppe, B.~Loillier, and S.~Merz.
+\newblock Validating traces of distributed programs against {TLA+} specifications.
+\newblock arXiv:2404.16075, 2024.
+
+\bibitem{ccf2024}
+H.~Howard, M.~A.~Kuppe, E.~Ashton, A.~Chamayou, and N.~Crooks.
+\newblock Smart casual verification of the {Confidential Consortium Framework}.
+\newblock arXiv:2406.17455, 2024.
+
+\bibitem{specula2026}
+Q.~Cheng, S.~M.~R.~Pial, R.~Tang, Y.~Su, E.~Ma, F.~Hackett, I.~Beschastnikh, Y.~Huang, and T.~Xu.
+\newblock {Specula}: scaling formal specifications for autonomous model checking of system code.
+\newblock arXiv:2607.25333, 2026.
+
 \bibitem{pillai2014}
 T.~S.~Pillai, V.~Chidambaram, R.~Alagappan, S.~Al-Kiswany, A.~C.~Arpaci-Dusseau, and R.~H.~Arpaci-Dusseau.
 \newblock All file systems are not created equal: on the complexity of crafting crash-consistent applications.
