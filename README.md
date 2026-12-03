@@ -183,6 +183,20 @@ out of the box, and a CI workflow. If it finds nothing suitable it says
 Every command accepts `--dry-run`. Nothing is overwritten without `--force`.
 `trinity` is the installed command (`npm i -g holy-trinity`). Details: [packages/cli](packages/cli/README.md).
 
+`check` is strict by design. It fails when a model reports anything other than
+its row says (TLC's exit code must agree with its output, and `cex:<Name>`
+must be the property TLC names), when a green row has no negative control,
+when a model's `MODELS:` header names a commit older than the last change to
+the code it models, when a prediction table differs from what the model
+prints, and when a replay test listed beside a counter-example does not pass
+(or, for the unfixed code, does not fail). A row whose tool is missing is
+reported as skipped with `--skip-missing`, and a skip never fails the gate.
+
+**Package name.** The npm package is `holy-trinity` (`npx holy-trinity`,
+installed command `trinity`). The whitepaper's 0.1.0 text uses the earlier
+working name `holy-trinity-testing`; that is now only the name of this
+repository.
+
 Prefer to read first? Start with the
 [`wal-fsync-order`](examples/wal-fsync-order/) example: one small TLA+ model,
 one counter-example, one failing test, one line of fix.
@@ -215,6 +229,11 @@ The [`skill/`](skill/) directory contains:
 `npx holy-trinity agent` writes all three into your repository, with a
 section describing what the scan found there. The skill's first instruction is
 to assess fit and to say "not a good fit" when that is the answer.
+
+The three files carry the same content in three formats, so that whichever
+agent you use reads the method the way it expects. They tell the agent what
+to do; they do not decide whether it worked. That verdict is `check`, which
+runs the tools and fails in either direction, whatever the agent says.
 
 ## Where it fits, and where it does not
 

@@ -104,9 +104,13 @@ npx holy-trinity check
 ```
   ok    spec/WalFsyncOrder.tla + WalFsyncOrder.cfg  green
   ok    spec/WalFsyncOrder.tla + WalFsyncOrder_NoDirFsync.cfg  cex:AckedDataSurvivesCrash
+        ok    replay python3 -m unittest -q test_wal.AckedDataSurvivesCrash.test_counterexample_trace  passes
+        ok    replay IMPL=buggy python3 -m unittest -q test_wal.AckedDataSurvivesCrash.test_counterexample_trace  fails, as declared
   ok    spec/WalFsyncOrder.tla + WalFsyncOrder_Broken.cfg  cex:AckedDataSurvivesCrash
 
-3 as expected, 0 not, 0 skipped.
+3 as expected, 0 failed, 0 skipped.
+Every green row has a negative control: ok.
+MODELS: headers: ok.
 ```
 
 ## Holes

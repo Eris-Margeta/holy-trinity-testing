@@ -1,9 +1,21 @@
 # The gate. One row per check, TAB separated:
-#   <spec file>	<config file or ->	green | cex:<InvariantOrLawName> | cex:*
-# green  = the tool must report no error.
-# cex:X  = the tool MUST report a counter-example for X (a negative control).
-# Paths are relative to this file. Run: npx holy-trinity check
+#   <spec file>	<config file or ->	green | cex:<InvariantOrLawName> | cex:* | table:<file>	[replay: must pass]	[replay: must fail]
+# green    = the tool must report no error.
+# cex:X    = the tool MUST report a counter-example for X (a negative control).
+#            TLA+: X is the invariant or property TLC names. cex:* accepts any
+#            counter-example (explicit wildcard; the summary marks it).
+# table:F  = an executable model prints a prediction table; F must equal it byte
+#            for byte (`check --write-tables` writes F from the model).
+# Columns 4 and 5 (optional, "-" for none): replay tests on the real code, run
+#            with sh in this directory. Column 4 must pass (the fix holds);
+#            column 5 must fail (the counter-example still reproduces on the
+#            unfixed code), e.g. `IMPL=buggy pytest tests/test_h01.py`.
+# Every green row needs a negative control: a cex: row for the same spec, or
+# for <Name>_Broken.<ext> beside it. Paths are relative to this file.
+# Run: npx holy-trinity check
 tla/Starter.tla	tla/Starter.cfg	green
 tla/Starter.tla	tla/Starter_Broken.cfg	cex:AckedSurvivesCrash
 lean/Starter.lean	-	green
+lean/Starter_Broken.lean	-	cex:error
 bend/Starter.bend	-	green
+bend/Starter_Broken.bend	-	cex:recovered_with_gap_is_prefix

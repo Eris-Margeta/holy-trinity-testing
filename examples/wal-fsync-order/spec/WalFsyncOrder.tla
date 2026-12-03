@@ -1,4 +1,5 @@
 ------------------------- MODULE WalFsyncOrder -------------------------
+(* MODELS: wal_fixed.py:commit_first_record, recover at 728c6d7 *)
 (* A write-ahead log file that is created, written, fsynced, and acknowledged.
    Two things must reach the disk before the client may be told "done":
      - the file data      (fsync of the file), and

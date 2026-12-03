@@ -1,3 +1,5 @@
+# The gate: <spec>  <config or ->  green | cex:<Name> | table:<file>  [replay that must pass]  [replay that must fail]
+# (TAB separated; replays run with `sh` in this directory). Run: npx holy-trinity check
 spec/WalFsyncOrder.tla	spec/WalFsyncOrder.cfg	green
-spec/WalFsyncOrder.tla	spec/WalFsyncOrder_NoDirFsync.cfg	cex:AckedDataSurvivesCrash
+spec/WalFsyncOrder.tla	spec/WalFsyncOrder_NoDirFsync.cfg	cex:AckedDataSurvivesCrash	python3 -m unittest -q test_wal.AckedDataSurvivesCrash.test_counterexample_trace	IMPL=buggy python3 -m unittest -q test_wal.AckedDataSurvivesCrash.test_counterexample_trace
 spec/WalFsyncOrder.tla	spec/WalFsyncOrder_Broken.cfg	cex:AckedDataSurvivesCrash

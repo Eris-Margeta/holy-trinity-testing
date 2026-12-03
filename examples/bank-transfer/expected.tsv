@@ -1,1 +1,4 @@
+# The gate: <spec>  <config or ->  green | cex:<Name> | table:<file>  [replay that must pass]  [replay that must fail]
+# (TAB separated; replays run with `sh` in this directory). Run: npx holy-trinity check
 spec/BankTransfer.lean	-	green
+spec/BankTransfer_Broken.lean	-	cex:error	python3 -m unittest -q test_ledger.Transfers.test_retry_after_any_history	IMPL=buggy python3 -m unittest -q test_ledger.Transfers.test_retry_after_any_history

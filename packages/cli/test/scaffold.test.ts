@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { ALL_TARGETS, END, planAgent, START, upsertBlock } from "../src/agent.js";
-import { parseExpected } from "../src/check.js";
+import { checkPairs, parseExpected } from "../src/check.js";
 import { main } from "../src/cli.js";
 import { detect } from "../src/detect.js";
 import { checkHoles } from "../src/holes.js";
@@ -26,7 +26,8 @@ test("init scaffolds the trinity directory", () => {
     assert.match(text, /GOOD FIT/);
     for (const f of [
       "PLAN.md", "HOLES.md", "README.md", "expected.tsv", "tla/Starter.tla", "tla/Starter.cfg",
-      "tla/Starter_Broken.cfg", "lean/Starter.lean", "bend/Starter.bend", "ci/github-actions.yml",
+      "tla/Starter_Broken.cfg", "lean/Starter.lean", "lean/Starter_Broken.lean", "bend/Starter.bend",
+      "bend/Starter_Broken.bend", "ci/github-actions.yml",
     ]) {
       assert.ok(existsSync(join(root, "trinity", f)), `trinity/${f} should exist`);
     }
@@ -45,12 +46,13 @@ test("the scaffolded gate file and holes ledger are valid", () => {
     run(["init", "--cwd", root]);
     const gate = parseExpected(readFileSync(join(root, "trinity", "expected.tsv"), "utf8"));
     assert.deepEqual(gate.errors, []);
-    assert.equal(gate.rows.length, 4);
+    assert.equal(gate.rows.length, 6);
     for (const row of gate.rows) {
       assert.ok(existsSync(join(root, "trinity", row.spec)), row.spec);
       if (row.config) assert.ok(existsSync(join(root, "trinity", row.config)), row.config);
     }
     assert.ok(gate.rows.some((r) => r.expected.startsWith("cex:")), "scaffold ships a negative control");
+    assert.deepEqual(checkPairs(gate.rows), [], "every green row of the scaffold has a pair");
     assert.deepEqual(checkHoles(readFileSync(join(root, "trinity", "HOLES.md"), "utf8")).problems, []);
   } finally {
     cleanup(root);

@@ -1,4 +1,5 @@
 /-! Bank transfer, core Lean 4 only (no Mathlib).
+    MODELS: ledger.py:FixedLedger.apply at 728c6d7
     Balances are natural numbers, so "never negative" is expressed as: a transfer that
     would overdraw is rejected and leaves the state unchanged. -/
 namespace BankTransfer

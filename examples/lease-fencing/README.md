@@ -101,8 +101,12 @@ npx holy-trinity check
   ok    spec/LeaseFencing.tla + LeaseFencing.cfg  green
   ok    spec/LeaseFencing.tla + LeaseFencing_NoSkew.cfg  green
   ok    spec/LeaseFencing.tla + LeaseFencing_Broken.cfg  cex:NoStaleWrite
+        ok    replay python3 -m unittest -q test_lease.NoStaleWrite.test_counterexample_trace  passes
+        ok    replay IMPL=buggy python3 -m unittest -q test_lease.NoStaleWrite.test_counterexample_trace  fails, as declared
 
-3 as expected, 0 not, 0 skipped.
+3 as expected, 0 failed, 0 skipped.
+Every green row has a negative control: ok.
+MODELS: headers: ok.
 ```
 
 ## Holes

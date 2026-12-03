@@ -1,4 +1,5 @@
 ---------------------------- MODULE LeaseFencing ----------------------------
+(* MODELS: lease.py:FencedResource.write at 728c6d7 *)
 (* Time-limited lease with fencing tokens and client clock skew.
    - A lock server grants the lease to one client at a time; each grant gets a larger token.
    - The lease expires on the SERVER clock (true time `now`).

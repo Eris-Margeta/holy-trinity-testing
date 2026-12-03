@@ -1,0 +1,41 @@
+TLC2 Version 2026.12.03.165020 (rev: ${git.shortRevision})
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 9 and seed 770575888917336047 with 1 worker on 36 cores with 24176MB heap and 64MB offheap memory [pid: 420106] (Linux 6.12.118+deb13-cloud-amd64 amd64, Debian 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file /work/fixtures/Dl2.tla
+Parsing file /tmp/tlc-3915615471421043053/Naturals.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-3915615471421043053/_TLCTrace.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-3915615471421043053/TLC.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-3915615471421043053/TLCExt.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/TLCExt.tla)
+Parsing file /tmp/tlc-3915615471421043053/Sequences.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-3915615471421043053/FiniteSets.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-3915615471421043053/Integers.tla (jar:file:/opt/tla/tla2tools-202611.jar!/tla2sany/StandardModules/Integers.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Integers
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module Dl2
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module Dl2
+Starting... (2026-12-03 17:51:13)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-03 17:51:13.
+Error: Deadlock reached.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+x = 0
+
+State 2: <Next line 5, col 9 to line 5, col 27 of module Dl2>
+x = 1
+
+State 3: <Next line 5, col 9 to line 5, col 27 of module Dl2>
+x = 2
+
+3 states generated, 3 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 3.
+Finished in 00s at (2026-12-03 17:51:13)
+Trace exploration spec path: ./Dl2_TTrace_1796316672.tla

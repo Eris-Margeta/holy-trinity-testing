@@ -60,14 +60,19 @@ states. What matters is which law failed, and that the file does not print
 
 ## 3. The prediction table
 
-Laws are checked against the model. To tie the model to the real code, the same
-scenarios live in [`scenarios.json`](scenarios.json) as a table of
-`records → state`, and the test replays every row on the implementation. If
-model and code ever disagree about one of these inputs, the test says which.
+Laws are checked against the model. To tie the model to the real code,
+[`spec/WalReplayTable.bend`](spec/WalReplayTable.bend) runs the model on nine
+crash images and prints a table of `records -> state`. The gate row
 
-In this small example the table is kept by hand next to the laws. On a real
-project, have the model print the table and diff it in CI, so the two cannot
-drift apart (see [docs/workflow.md](../../docs/workflow.md)).
+```
+spec/WalReplayTable.bend	-	table:predictions.txt
+```
+
+makes `npx holy-trinity check` fail when [`predictions.txt`](predictions.txt)
+differs from that output byte for byte; `check --write-tables` writes the
+file from the model. Nobody edits it by hand. The test reads the same file and
+replays every row on the implementation: if model and code ever disagree about
+one of these inputs, the test says which.
 
 ## 4. The failing test
 
@@ -110,9 +115,18 @@ npx holy-trinity check
 
 ```
   ok    spec/WalReplay.bend  green
+  ok    spec/WalReplayTable.bend  table predictions.txt matches the model
   ok    spec/WalReplayBroken.bend  cex:torn_middle_stops_replay
+        ok    replay python3 -m unittest -q test_replay.ReplayMatchesModel.test_prediction_table  passes
+        ok    replay IMPL=buggy python3 -m unittest -q test_replay.ReplayMatchesModel.test_prediction_table  fails, as declared
 
-2 as expected, 0 not, 0 skipped.
+3 as expected, 0 failed, 0 skipped.
+Every green row has a negative control: ok.
+
+MODELS: headers, warnings:
+  - spec/WalReplay.bend: replay.py has uncommitted changes; the header will need a new commit
+  - spec/WalReplayTable.bend: replay.py has uncommitted changes; the header will need a new commit
+  - spec/WalReplayBroken.bend: replay.py has uncommitted changes; the header will need a new commit
 ```
 
 ## Holes

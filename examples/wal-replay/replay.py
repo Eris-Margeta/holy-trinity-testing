@@ -5,7 +5,7 @@ A crash can leave the last record torn (partial). Recovery must stop at the
 first record that does not verify: everything after it is of unknown origin.
 
 spec/WalReplay.bend is the executable model of `replay`; its laws are the same
-scenarios as scenarios.json, which test_replay.py runs against this code.
+scenarios in spec/WalReplayTable.bend, which prints them to predictions.txt; test_replay.py runs them against this code.
 """
 
 

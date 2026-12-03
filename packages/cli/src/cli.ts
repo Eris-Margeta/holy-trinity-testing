@@ -3,7 +3,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { ALL_TARGETS, planAgent, type AgentTarget } from "./agent.js";
-import { formatCheck, runCheck, type Tool } from "./check.js";
+import { checkHeaders, checkPairs, formatCheck, parseExpected, runCheck, type Tool } from "./check.js";
 import { detect, formatAssessment } from "./detect.js";
 import { doctor, formatDoctor } from "./doctor.js";
 import { checkHoles } from "./holes.js";
@@ -21,7 +21,12 @@ Commands
   agent     Write the skill and prompt for your coding agent, tailored to this
             repository: .claude/skills/, an AGENTS.md section, a generic prompt.
   check     Run the gate: every row of trinity/expected.tsv must report exactly
-            what the file says; HOLES.md index and entries must agree.
+            what the file says (TLC's exit code must agree with its output);
+            replay tests listed in columns 4-5 must pass / fail as declared;
+            prediction tables (table:<file>) must equal the model's output;
+            every green row needs a negative control; each model's MODELS:
+            header must name the current commit of the code it models;
+            HOLES.md index and entries must agree.
 
 Options
   --dry-run            Show what would happen; write and run nothing.
@@ -34,7 +39,13 @@ Options
                        check: tla | lean | bend.
   --dir <dir>          check: directory holding expected.tsv (default: trinity).
   --skip-missing       check: report rows whose tool is not installed as SKIP
-                       instead of failing.
+                       instead of failing. A skip never fails the gate.
+  --pairs <mode>       check: strict (default) | warn | off. Every green row
+                       needs a cex: row for the same model.
+  --headers <mode>     check: strict (default) | warn | off. MODELS: header
+                       commit must be current for the code it names.
+  --no-replay          check: do not run the replay commands (columns 4-5).
+  --write-tables       check: write each table:<file> from the model's output.
   --strict             doctor: exit 1 when a core tool is missing.
   -h, --help           Show this help.     -v, --version   Show the version.
 
@@ -49,8 +60,10 @@ interface Args {
   errors: string[];
 }
 
-const BOOLEAN_FLAGS = new Set(["dry-run", "force", "json", "scaffold-anyway", "skip-missing", "strict", "help", "version"]);
-const VALUE_FLAGS = new Set(["cwd", "area", "only", "dir"]);
+const BOOLEAN_FLAGS = new Set([
+  "dry-run", "force", "json", "scaffold-anyway", "skip-missing", "strict", "help", "version", "no-replay", "write-tables",
+]);
+const VALUE_FLAGS = new Set(["cwd", "area", "only", "dir", "pairs", "headers"]);
 
 export function parseArgs(argv: string[]): Args {
   const args: Args = { command: null, flags: new Set(), values: new Map(), errors: [] };
@@ -77,7 +90,7 @@ function version(): string {
   return JSON.parse(readFileSync(join(here, "..", "..", "package.json"), "utf8")).version;
 }
 
-export function main(argv: string[], out: (s: string) => void = console.log): number {
+export function main(argv: string[], out: (s: string) => void = console.log, env: NodeJS.ProcessEnv = process.env): number {
   const args = parseArgs(argv);
   if (args.flags.has("version")) return out(version()), 0;
   if (args.flags.has("help") || args.command === null) return out(HELP), args.command === null && !args.flags.has("help") ? 1 : 0;
@@ -135,13 +148,32 @@ export function main(argv: string[], out: (s: string) => void = console.log): nu
       }
       const explicit = args.values.get("dir")?.[0];
       const dir = resolve(root, explicit ?? (existsSync(join(root, "trinity", "expected.tsv")) ? "trinity" : "."));
+      const mode = (name: string) => args.values.get(name)?.[0] ?? "strict";
+      for (const name of ["pairs", "headers"]) {
+        if (!["strict", "warn", "off"].includes(mode(name))) return out(`--${name} must be one of: strict, warn, off`), 2;
+      }
       const { results, errors } = runCheck({
         dir, root, only: (only[0] as Tool | undefined) ?? null,
-        skipMissing: args.flags.has("skip-missing"), dryRun,
+        skipMissing: args.flags.has("skip-missing"), dryRun, env,
+        replay: !args.flags.has("no-replay"), writeTables: args.flags.has("write-tables"),
       });
       if (errors.length) return out(errors.join("\n")), 2;
       out(formatCheck(results));
-      let failed = results.some((r) => !r.ok);
+      let failed = results.some((r) => r.status === "fail");
+      const { rows } = parseExpected(readFileSync(join(dir, "expected.tsv"), "utf8"));
+      const rule = (name: string, title: string, problems: string[], warnings: string[] = []) => {
+        if (mode(name) === "off") return;
+        const strict = mode(name) === "strict";
+        if (problems.length) {
+          if (strict) failed = true;
+          out(`\n${title} (${strict ? "fails the gate" : "warning only: --" + name + " warn"}):\n${problems.map((p) => `  - ${p}`).join("\n")}`);
+        }
+        if (warnings.length) out(`\n${title}, warnings:\n${warnings.map((p) => `  - ${p}`).join("\n")}`);
+        if (!problems.length && !warnings.length) out(`${title}: ok.`);
+      };
+      rule("pairs", "Every green row has a negative control", checkPairs(rows));
+      const headers = checkHeaders(dir, rows, env);
+      rule("headers", "MODELS: headers", headers.problems, headers.warnings);
       const holesPath = join(dir, "HOLES.md");
       if (existsSync(holesPath)) {
         const report = checkHoles(readFileSync(holesPath, "utf8"));

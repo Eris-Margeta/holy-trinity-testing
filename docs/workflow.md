@@ -33,6 +33,10 @@ Put the code's identity in the header of the model: file, function, commit.
 (* MODELS: src/store/commit.zig: commit(), confirm()  at 4f2a9c1 *)
 ```
 
+`check` holds you to it: when `src/store/commit.zig` changes after `4f2a9c1`,
+the gate fails until someone re-reads the model against the new code and
+moves the header to the new commit.
+
 Environment assumptions are **config switches**, never silent: `FsyncCanFail`,
 `WritesCanTear`, `DirEntryNeedsSync`, `Skew`. A model with the assumption baked
 in cannot tell you what happens when it is false.
@@ -116,7 +120,9 @@ mismatch fails, in either direction. See [ci.md](ci.md).
 ## 9. Negative controls
 
 Every green row needs something that proves the gate can fail: a broken
-config, a law that must be false, a mutated input vector. Naming conventions
+config, a law that must be false, a mutated input vector. `check` enforces it:
+a green row without a `cex:` row for the same model fails the gate
+(`--pairs warn` to relax it while you build one). Naming conventions
 that have served us:
 
 | Suffix | Meaning |
@@ -134,8 +140,9 @@ For executable models (Bend 2), go one step further than laws:
 1. The model prints a table of `scenario → predicted result` (JSON).
 2. A test in the real language embeds that table and replays every row on the
    real code, with fault injection where needed.
-3. A script compares the model's output with the embedded table byte for byte
-   and fails CI on any difference.
+3. The gate compares the model's output with the table byte for byte and
+   fails CI on any difference: a `table:<file>` row in `expected.tsv`
+   (`npx holy-trinity check --write-tables` writes the file from the model).
 
 The model cannot change without the test noticing, and the test cannot be
 edited without the model noticing. The [`wal-replay`](../examples/wal-replay/)

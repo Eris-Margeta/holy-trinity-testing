@@ -106,11 +106,22 @@ npx holy-trinity check
 
 ```
   ok    spec/BankTransfer.lean  green
+  ok    spec/BankTransfer_Broken.lean  cex:error
+        ok    replay python3 -m unittest -q test_ledger.Transfers.test_retry_after_any_history  passes
+        ok    replay IMPL=buggy python3 -m unittest -q test_ledger.Transfers.test_retry_after_any_history  fails, as declared
 
-1 as expected, 0 not, 0 skipped.
+2 as expected, 0 failed, 0 skipped.
+Every green row has a negative control: ok.
+MODELS: headers: ok.
 ```
 
 For a Lean row, `green` means: exit code 0, no errors, no `sorry`.
+
+[`spec/BankTransfer_Broken.lean`](spec/BankTransfer_Broken.lean) is the
+negative control for the green row: the ledger without the applied-id check,
+and the idempotence law on one concrete history, which must **not** check
+(`cex:error`). The two replay commands run the hole's test on the fixed code
+(must pass) and on the buggy code (must fail).
 
 ## Holes
 

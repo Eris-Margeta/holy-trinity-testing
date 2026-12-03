@@ -96,8 +96,12 @@ npx holy-trinity check
 ```
   ok    spec/PlanApplyGc.tla + PlanApplyGc.cfg  green
   ok    spec/PlanApplyGc.tla + PlanApplyGc_NoRevoke.cfg  cex:AckedNeverCollected
+        ok    replay python3 -m unittest -q test_store.AckedNeverCollected.test_counterexample_trace  passes
+        ok    replay IMPL=buggy python3 -m unittest -q test_store.AckedNeverCollected.test_counterexample_trace  fails, as declared
 
-2 as expected, 0 not, 0 skipped.
+2 as expected, 0 failed, 0 skipped.
+Every green row has a negative control: ok.
+MODELS: headers: ok.
 ```
 
 ## Holes

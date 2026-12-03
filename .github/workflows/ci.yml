@@ -46,8 +46,11 @@ jobs:
     env:
       TLA_VERSION: v1.7.4
       LEAN_VERSION: v4.22.0
+      BEND_VERSION: v2.0.40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -77,15 +80,25 @@ jobs:
             | sh -s -- -y --default-toolchain "leanprover/lean4:${LEAN_VERSION}"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      # Bend 2 is not installed here: its rows are reported as SKIP by run-all.sh.
-      # They were checked locally with Bend 2.0.40 (see examples/README.md).
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Install Bend 2 (pinned, from source, run on Bun)
+        run: |
+          git clone -q --depth 1 --branch "${BEND_VERSION}" https://github.com/HigherOrderCO/Bend.git "$HOME/bend2"
+          mkdir -p "$HOME/.local/bin"
+          printf '#!/bin/sh\nexec bun "%s/bend2/bend2/main.ts" "$@"\n' "$HOME" > "$HOME/.local/bin/bend"
+          chmod +x "$HOME/.local/bin/bend"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Run every example
         run: examples/run-all.sh
 
-      - name: TLA+ and Lean rows must really have run
+      - name: TLA+, Lean and Bend rows must really have run
         run: |
           node packages/cli/dist/src/cli.js doctor --strict
-          for e in wal-fsync-order lease-fencing plan-apply-gc bank-transfer; do
+          for e in wal-fsync-order lease-fencing plan-apply-gc bank-transfer wal-replay; do
             node packages/cli/dist/src/cli.js check --cwd "examples/$e"
           done
 

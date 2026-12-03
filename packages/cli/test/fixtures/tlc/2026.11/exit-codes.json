@@ -1,0 +1,12 @@
+{
+  "live1": 13,
+  "live2": 13,
+  "inv": 12,
+  "assume": 10,
+  "deadlock": 11,
+  "action": 13,
+  "assert": 14,
+  "parse": 150,
+  "badcfg": 151,
+  "green": 0
+}

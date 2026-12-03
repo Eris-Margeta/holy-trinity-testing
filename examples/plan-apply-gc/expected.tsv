@@ -1,2 +1,4 @@
+# The gate: <spec>  <config or ->  green | cex:<Name> | table:<file>  [replay that must pass]  [replay that must fail]
+# (TAB separated; replays run with `sh` in this directory). Run: npx holy-trinity check
 spec/PlanApplyGc.tla	spec/PlanApplyGc.cfg	green
-spec/PlanApplyGc.tla	spec/PlanApplyGc_NoRevoke.cfg	cex:AckedNeverCollected
+spec/PlanApplyGc.tla	spec/PlanApplyGc_NoRevoke.cfg	cex:AckedNeverCollected	python3 -m unittest -q test_store.AckedNeverCollected.test_counterexample_trace	IMPL=buggy python3 -m unittest -q test_store.AckedNeverCollected.test_counterexample_trace

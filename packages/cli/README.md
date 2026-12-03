@@ -92,22 +92,61 @@ Runs every row of `expected.tsv` (in `trinity/`, or the current directory):
 
 ```
 tla/Store.tla	tla/Store_Revoke.cfg	green
-tla/Store.tla	tla/Store_NoRevoke.cfg	cex:AckedNeverCollected
+tla/Store.tla	tla/Store_NoRevoke.cfg	cex:AckedNeverCollected	pytest tests/test_h01.py	IMPL=buggy pytest tests/test_h01.py
 lean/Rules.lean	-	green
+lean/Rules_Broken.lean	-	cex:error
 bend/Replay.bend	-	green
+bend/ReplayTable.bend	-	table:predictions.txt
+bend/Replay_Broken.bend	-	cex:torn_middle_stops_replay
 ```
 
-Columns are TAB-separated. `green` means the tool must report no error;
-`cex:<Name>` means it **must** report a counter-example for that invariant or
-law (a negative control); `cex:*` accepts any. A mismatch in either direction
-fails. If `HOLES.md` is present, its index and entries must agree.
+Columns are TAB-separated.
+
+| Third column | Meaning |
+|---|---|
+| `green` | the tool must report no error |
+| `cex:<Name>` | the tool **must** report a counter-example for exactly that invariant, property or law (a negative control). For TLA+ it is the name TLC prints: `Invariant X is violated`, `Action property X is violated`, `Temporal property X was violated`, `Temporal properties X and Y were violated` (any of them counts), and `Deadlock`, `Assumption`, `Assert` for those errors |
+| `cex:*` | explicit wildcard: any counter-example. The summary marks these rows; name the property to make them strict |
+| `table:<file>` | an executable model (Bend, Lean) prints a prediction table; `<file>` must equal that output byte for byte. `--write-tables` writes the file from the model, so nobody maintains it by hand |
+
+Columns 4 and 5 are optional (`-` for none): **replay tests** on the real
+code, run with `sh` in the directory of `expected.tsv`. Column 4 must exit 0
+(the fix holds); column 5 must exit non-zero (the counter-example still
+reproduces on the unfixed code). That closes the loop: model, counter-example,
+failing test, fix, all checked by one command.
+
+TLA+ rows look at TLC's **exit code** as well as its output, and the two must
+agree: `0` no error, `10` assumption, `11` deadlock, `12` invariant
+(safety), `13` temporal or action property (liveness), `14` assertion,
+`150`/`151` parse or config error, `152`/`153`/`255` other errors. A
+mismatch (say, "Invariant X is violated" with exit code 0) is an error. TLC
+releases before 2026 print `Temporal properties were violated.` without a
+name; `check` then takes the name from the config when it declares a single
+`PROPERTY`, and otherwise reports `cex:Temporal`, which only `cex:*` matches.
+
+Rules over the whole file:
+
+- **Every green row has a pair**: a `cex:` row for the same spec (TLA+:
+  another config), or for a spec of the same tool beside it whose name starts
+  with the green one's (`Rules.lean` -> `Rules_Broken.lean`). `--pairs
+  strict|warn|off` (default `strict`).
+- **Model headers are current**: each spec names the code it models,
+  `MODELS: path:function at <commit>` (Lean starters say `ABSTRACTS:`). The
+  gate fails when that path changed after the commit, the commit is unknown or
+  not in the history of `HEAD`, or the path does not exist. Paths are
+  relative to the repository root, the `expected.tsv` directory or the spec.
+  Without git, or with a placeholder commit, it warns. In CI, check out with
+  `fetch-depth: 0`. `--headers strict|warn|off` (default `strict`).
+- If `HOLES.md` is present, its index and entries must agree.
 
 Options: `--dir <dir>`, `--only tla|lean|bend`, `--skip-missing` (rows whose
-tool is not installed become `SKIP` instead of failing), `--dry-run` (print
+tool is not installed become `SKIP`; a skip never fails the gate),
+`--no-replay`, `--write-tables`, `--pairs`, `--headers`, `--dry-run` (print
 the commands only).
 
-Exit codes: `0` all as expected, `1` a mismatch or inconsistency, `2` usage
-or a malformed gate file.
+The summary counts every row once: `N as expected, N failed, N skipped.`
+Exit codes: `0` all as expected (skips included), `1` a failed row or a
+broken rule, `2` usage or a malformed gate file.
 
 ## Everywhere
 

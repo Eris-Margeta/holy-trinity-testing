@@ -6,6 +6,7 @@
 Pinned to hole H-01 in README.md (law torn_middle_stops_replay).
 """
 import json
+import re
 import os
 import pathlib
 import unittest
@@ -13,7 +14,20 @@ import unittest
 import replay as impl
 
 replay = impl.replay_buggy if os.environ.get("IMPL") == "buggy" else impl.replay_fixed
-TABLE = json.loads(pathlib.Path(__file__).with_name("scenarios.json").read_text())
+
+
+def load_predictions():
+    """predictions.txt is what spec/WalReplayTable.bend prints (the gate keeps the two equal).
+    Bend's notation -> JSON: WalReplay.Ok{10n} -> 10, WalReplay.Torn{} -> null, 3n -> 3, (a, b) -> [a, b]."""
+    text = pathlib.Path(__file__).with_name("predictions.txt").read_text()
+    text = re.sub(r"\w+\.Ok\{(\d+)n\}", r"\1", text)
+    text = re.sub(r"\w+\.Torn\{\}", "null", text)
+    text = re.sub(r"\b(\d+)n\b", r"\1", text)
+    text = text.replace("(", "[").replace(")", "]")
+    return [{"records": records, "state": state} for records, state in json.loads(text)]
+
+
+TABLE = load_predictions()
 
 
 def image_of(records):
@@ -38,8 +52,9 @@ def is_prefix(a, b):
 
 class ReplayMatchesModel(unittest.TestCase):
     def test_prediction_table(self):
-        for row in TABLE["scenarios"]:
-            with self.subTest(law=row["law"], records=row["records"]):
+        self.assertEqual(len(TABLE), 9, "the model prints nine scenarios")
+        for row in TABLE:
+            with self.subTest(records=row["records"]):
                 self.assertEqual(replay(image_of(row["records"])), row["state"])
 
     def test_every_byte_cut_is_prefix_consistent(self):

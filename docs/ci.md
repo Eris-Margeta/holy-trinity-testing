@@ -98,7 +98,10 @@ Lean toolchain, Node 18 or newer.
 
 Trigger on the models **and on the source paths they describe**. A model
 protects code only if a change to that code re-runs it. The header line
-(`MODELS: file:function at commit`) tells you which paths to list.
+(`MODELS: file:function at commit`) tells you which paths to list. `check`
+also fails when a listed path changed after that commit, so check out the full
+history (`actions/checkout` with `fetch-depth: 0`); in a shallow clone it can
+only warn.
 
 ## How long it takes
 
@@ -143,4 +146,7 @@ year" is only useful if you can say with what.
 The gate covers the models. The tests that carry hole ids (`trinity H-nn`) run
 in your normal test job. Give them a tag or a naming pattern so one command
 can run just those, and add that command to the same workflow: a model that is
-green while its pinned test is red means the two have drifted.
+green while its pinned test is red means the two have drifted. Or list them in
+`expected.tsv` itself, beside the counter-example they replay (columns 4 and 5:
+must pass on the fixed code, must fail on the unfixed one), and `check` runs
+them with the models.

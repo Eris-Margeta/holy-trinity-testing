@@ -1,4 +1,5 @@
 ---------------------------- MODULE PlanApplyGc ----------------------------
+(* MODELS: store.py:FixedStore.put, plan, apply at 728c6d7 *)
 (* Two-phase garbage collection in a content-addressed store.
 
    - Put(o) stores object o and acknowledges it. If o is already stored the put

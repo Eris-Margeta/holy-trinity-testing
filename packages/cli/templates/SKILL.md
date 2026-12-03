@@ -140,7 +140,7 @@ not claim a check passed when its tool did not run: report it as skipped.
 3. Reproduce every counter-example on real code before calling it a bug.
 4. Failing test first, committed red, pinned with the hole id.
 5. Never weaken a property to go green.
-6. Every green row has a negative control.
+6. Every green row has a negative control (`check` fails without one).
 7. The model names the code it describes; when that code changes, re-check.
 8. Keep models small. A model nobody can read protects nothing.
 9. Do not commit, push or change CI unless the user asked for it.

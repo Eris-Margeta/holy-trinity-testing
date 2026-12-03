@@ -1,6 +1,6 @@
 {
   "name": "holy-trinity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TLA+, Lean and Bend2 applied to real code: find the interleaving, crash and boundary bugs that tests rarely reach. Assess fit, scaffold a trinity/ directory, gate it in CI, brief your coding agent.",
   "license": "MIT",
   "author": "Eris Margeta",

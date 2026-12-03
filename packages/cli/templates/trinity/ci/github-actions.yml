@@ -20,6 +20,8 @@ jobs:
       LEAN_VERSION: v4.22.0
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # check verifies each model's MODELS: commit against the code's history
 
       - uses: actions/setup-java@v4
         with:
