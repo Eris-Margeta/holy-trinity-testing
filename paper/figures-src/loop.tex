@@ -1,0 +1,34 @@
+% Source of figures/loop.pdf (Figure 1). Build: tectonic loop.tex (or pdflatex loop.tex).
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+  node distance=9mm and 9mm,
+  box/.style={draw, rounded corners=2pt, minimum width=31mm, minimum height=11mm,
+              align=center, font=\small, line width=0.5pt},
+  math/.style={box, fill=black!6},
+  code/.style={box, fill=white},
+  arr/.style={-{Stealth[length=2.2mm]}, line width=0.55pt},
+  lab/.style={font=\scriptsize, align=center}]
+\node[math] (model) {1. Model the\\risky surface};
+\node[math, right=of model] (check) {2. Check\\(TLC, Lean, Bend 2)};
+\node[math, right=of check] (cex) {3. Counter-example\\(shortest trace)};
+\node[code, right=of cex] (repro) {4. Reproduce on\\the real code};
+\node[code, below=14mm of repro] (test) {5. Failing test,\\committed red};
+\node[code, left=of test] (fix) {6. Fix the code};
+\node[math, left=of fix] (recheck) {7. Update model,\\re-check};
+\node[math, left=of recheck] (gate) {8. Gate: expected\\results in CI};
+\draw[arr] (model) -- (check);
+\draw[arr] (check) -- (cex);
+\draw[arr] (cex) -- (repro);
+\draw[arr] (repro) -- node[lab, right] {code is\\wrong} (test);
+\draw[arr] (test) -- (fix);
+\draw[arr] (fix) -- (recheck);
+\draw[arr] (recheck) -- (gate);
+\draw[arr] (gate) -- node[lab, left] {next\\surface} (model);
+\draw[arr, dashed] (repro.north) -- ++(0,7mm) -| node[lab, pos=0.25, above] {model was wrong: fix the model, record why} (model.north);
+\draw[arr, dashed] (recheck.north) -- node[lab, right, pos=0.45] {old trace kept as\\negative control} (check.south);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,396 @@
+% Serving, deploying, and testing enterprise code in the generative AI era
+% Plain pdflatex source. Bibliography is shipped as main.bbl.
+\ifdefined\pdfminorversion\pdfminorversion=7\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=1in,footskip=0.5in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{
+  pdftitle={Serving, deploying, and testing enterprise code in the generative AI era},
+  pdfauthor={Eris Margeta Kurdali},
+  pdfsubject={Formal methods as the test oracle for stateful software: TLA+, Lean 4 and Bend 2},
+  pdfkeywords={formal methods, TLA+, model checking, Lean 4, Bend 2, crash consistency, software testing, generative AI, deployment}
+}
+\newcommand{\tejllinks}{\href{https://tejl.com}{tejl.com}\,\textperiodcentered\,\href{https://tejl.hr}{tejl.hr}\,\textperiodcentered\,\href{https://tejl.si}{tejl.si}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize \tejllinks}
+\fancyfoot[C]{\footnotesize \thepage}
+\fancyfoot[R]{\footnotesize E.~Margeta Kurdali, 2026}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize \tejllinks}\fancyfoot[C]{\footnotesize \thepage}\fancyfoot[R]{\footnotesize E.~Margeta Kurdali, 2026}}
+\setlength{\parskip}{0.35em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tla}{TLA\textsuperscript{+}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\begin{center}
+\href{https://tejl.com}{\includegraphics[height=1.25cm]{figures/tejl-logo.pdf}}\\[1.4em]
+{\LARGE\bfseries Serving, deploying, and testing enterprise code\\[0.2em] in the generative AI era\par}
+\vspace{1.1em}
+{\large Eris Margeta Kurdali}\\[0.3em]
+tejl\\[0.2em]
+\href{mailto:eris.margeta@gmail.com}{eris.margeta@gmail.com}\\[0.3em]
+\href{https://tejl.com}{https://tejl.com}\quad\textperiodcentered\quad
+\href{https://tejl.hr}{https://tejl.hr}\quad\textperiodcentered\quad
+\href{https://tejl.si}{https://tejl.si}\\[0.6em]
+December 2026
+\end{center}
+
+\begin{abstract}
+\noindent
+Language models now write a large share of new code, and they are also asked to write the tests for it. For stateful software (storage engines, databases, queues, ledgers, protocols) this is the wrong division of labour: the defects that matter live in interleavings, crash points and boundary conditions that neither a person nor a model thinks to schedule, and every additional generated test is paid for in tokens. We argue that such code should be judged by mathematics instead. We describe a working method that combines three tools: \tla{} with the TLC model checker for orderings, Lean~4 for decision rules that must hold for all inputs, and Bend~2 for executable models whose predictions are replayed against the real binaries. A counter-example is reproduced on the real code, pinned as a failing test, fixed, and kept as a regression gate. On one storage engine that already had unit and crash tests, the method found 11 defects, all now fixed: 8 by \tla{}, 3 by Bend~2, none by Lean alone. The whole \tla{} suite (34 configurations, 549,737 distinct states) runs in 62.5 seconds on one machine. We give an explicit cost model comparing token-priced test generation with CPU-priced state-space search, label every estimate as an estimate, and show under which parameters a claim such as ``one hundred times more checking for the same money'' holds and under which it does not. We then describe, as practice and proposal rather than as measured result, how the check artefacts should travel with a release through build, deployment gate and serving. We state the limits plainly: models are bounded, proofs cover abstractions, and we did not measure what a conventional test suite would have missed.
+\end{abstract}
+
+\section{Introduction}
+
+Two things changed in the way backend software is produced. First, a growing fraction of code is drafted by a language model and reviewed, at best, by a person who did not write it. Second, the same models are used to produce the tests. The usual pipeline is now: generate code, generate tests, run both, and repeat until the suite is green. The suite then stands in for understanding.
+
+For a large class of software this works acceptably. A form handler, a report, a thin service over a database: these have small state, and a wrong answer is visible. For another class it does not work, and that class is the one enterprises depend on most: code where the word \emph{acknowledged} has to mean \emph{durable}, \emph{exactly once}, or \emph{never undone}. A storage engine, a write-ahead log, a lease, a two-phase delete, a ledger. Here a wrong answer is silent, appears only under one ordering of events out of very many, and is found in production months later.
+
+Tests written by a model inherit the blind spot of tests written by a person. A test executes one schedule. Its author has to think of that schedule first. The defects in this class are, almost by definition, in the schedules nobody thought of. Asking a model for more tests buys more schedules of the kind that are easy to think of, at a price per test that does not fall with volume.
+
+The thesis of this paper is simple. For stateful, concurrent, crash-exposed code, the oracle should be mathematics, not a second opinion from the tool that wrote the code. A model checker explores every reachable state of a bounded model, deterministically, and prints the shortest sequence of events that breaks a stated property. A proof assistant establishes a rule for all inputs. An executable model produces predictions that can be compared, byte for byte, with what the real program does. These tools consume CPU time and memory, not tokens, and the cost of exploring one more state is many orders of magnitude below the cost of generating one more test.
+
+We call the combination of \tla{}, Lean~4 and Bend~2 the \emph{holy trinity}. The name is a convenience, not a claim of completeness. The contribution of this paper is not any of the tools, all of which are the work of others, but an account of how they fit into an ordinary engineering loop, what they found on real code, what they cost, and how the result should be carried into deployment. The method, five generic worked examples and a command-line starter are public at \url{https://github.com/Eris-Margeta/holy-trinity-testing}; \code{npx holy-trinity-testing} sets up the directory layout and gate in an existing project.
+
+We are careful throughout to separate three kinds of statement: what we measured, what we assume in order to do arithmetic, and what we propose. The numbers in Sections~\ref{sec:cases} and \ref{sec:econ} that are marked as measured come from one project. Nothing here is a claim of general effectiveness. Results depend on what is modelled and how well.
+
+\section{The bug class}\label{sec:bugclass}
+
+The defects this method targets share three sources.
+
+\paragraph{Interleavings.} Two processes, or one process and one reader, each perform a short sequence of steps. With $k$ processes of $n$ steps each, the number of interleavings is $(kn)!/(n!)^k$: for two processes of five steps, 252; for three processes of five steps, 756,756. A test fixes one of them. Most are equivalent, but nobody knows in advance which few are not.
+
+\paragraph{Crashes.} A crash can occur between any two steps that touch stable storage, and what survives depends on what was flushed and on what the file system chose to keep. Pillai et al.\ showed that widely used applications make assumptions about persistence that common file systems do not honour \cite{pillai2014}. Rebello et al.\ showed that after a failed \code{fsync} the kernel may mark dirty pages clean, so that a later, successful \code{fsync} confirms data that never reached the disk \cite{rebello2020}. A crash test picks some cut points; a model enumerates all of them, multiplied by all durability outcomes the environment allows.
+
+\paragraph{Boundaries.} A decision rule that is right for almost all inputs: a slot selection that fails when two generations are equal, a size check that is off by one sector, a deduplication step that turns a write into a no-op at exactly the wrong moment. Random testing in the tradition of QuickCheck \cite{quickcheck} finds many of these; a proof finds all of them within the abstraction, or shows there are none.
+
+Yuan et al.\ examined production failures in distributed data stores and found that most catastrophic ones came from incorrect handling of errors that were explicitly signalled, and that many could have been reproduced with a small number of nodes and events \cite{yuan2014}. This is encouraging for our purpose. It means the dangerous behaviours are usually \emph{small}: a handful of steps in an unlucky order. Small behaviours are exactly what exhaustive search over a bounded model reaches. Our own record agrees: most counter-examples appeared within 6 to 500 distinct states.
+
+The difficulty is therefore not depth. It is that the unlucky order has to be found by something that does not rely on imagination.
+
+\section{The trinity}\label{sec:trinity}
+
+Each tool answers a different question. Table~\ref{tab:roles} summarises the division.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+Tool & Question it answers & Strength & Limit \\
+\midrule
+\tla{} / TLC & What orders of events can happen, and does any of them break a property? & Explores every interleaving of a bounded model; prints the shortest violating trace. & Bounded constants. No byte formats, little arithmetic. Models the design; the code can differ. \\
+\addlinespace
+Lean~4 & Is this decision rule right for \emph{all} inputs? & A machine-checked proof over unbounded data. Catches rules that are almost right. & No time, no concurrency. The proof is about an abstraction of the code, not the code. \\
+\addlinespace
+Bend~2 & Does the real program do what the model predicts on these exact inputs? & The model is ordinary executable code; its predictions are replayed against the real binaries. & Laws are bounded, concrete scenarios, not universal theorems. \\
+\bottomrule
+\end{tabularx}
+\caption{Roles of the three tools as we used them.}\label{tab:roles}
+\end{table}
+
+\paragraph{\tla{} and TLC.} \tla{} \cite{lamport1994,lamport2002} describes a system as a state machine: an initial condition and a next-state relation built from named actions. TLC \cite{tlc1999} enumerates the reachable states of a finite instance and checks invariants on each. In our use, a module models one protocol of the code (commit, creation, reader versus writer, reclamation) as the product of three things: the steps of each process, the points at which a crash may occur, and the durability outcomes of each file and directory operation. Environment assumptions, such as ``\code{fsync} may fail and leave pages clean'' or ``a sector write may tear'', are switches in the configuration file, so the same module can be checked under a kind environment and a hostile one. The header of each module names the source file, the function and the commit it models.
+
+\paragraph{Lean 4.} Lean \cite{lean4} is a proof assistant and programming language. We use it narrowly, for pure rules: which of two slots recovery selects, a bound on the cost of a compare-and-swap loop, the guard that no reachable object is reclaimed, the replay rule of the log. Each theorem names the function it abstracts. We use the core library only, and the gate script prints the axioms of every theorem and fails on any use of \code{sorry}. In our record Lean found no defect by itself. It supplied supporting proofs for two defects found by \tla{}, and it gave confidence that the rules the models take for granted are in fact right.
+
+\paragraph{Bend 2.} Bend~2 \cite{bend} is a young language with dependent types and proof terms, in which a \code{law} states that two expressions normalise to the same value. We write the model of a mechanism as ordinary functions and state concrete scenarios as laws. More important, the model \emph{prints a prediction table}: for each scenario, the exact report or result the real program should produce. A test in the implementation language embeds that table, drives the real API with injected faults (no space, failed \code{fsync}, short write), and a script compares the two tables byte for byte. Model and test cannot drift apart without the build failing. We treat the Bend~2 gate as advisory, a checking aid beside real tests, and we pin the version exactly, because the language is still changing.
+
+\paragraph{Why three and not one.} \tla{} is poor at arithmetic and data formats; Lean has no notion of time; Bend~2 laws are finite. Each covers a weakness of the others. In our record every defect was found by one tool and then pinned by a test in the real language. The split was uneven (Section~\ref{sec:cases}), and a team with limited time should start with \tla{} alone. The three-tool arrangement is what we ended with, not what we recommend beginning with.
+
+\section{The loop}\label{sec:loop}
+
+The tools matter less than the discipline around them. Figure~\ref{fig:loop} shows the loop.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/loop.pdf}
+\caption{The loop. Shaded steps happen in the models, white steps in the real code. A counter-example is never accepted on the model's word: it is first reproduced on the real code. If it cannot be reproduced, the model was wrong and is corrected.}\label{fig:loop}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Pick the risky surface.} Places where a crash, a retry, a second process or an ordering decision can change what has been acknowledged: commit, creation and upgrade, reader versus writer, delete and reclaim, status reports.
+\item \textbf{Model it}, naming the code. State the properties in the product's own words: ``an acknowledged put is never collected'', ``a read handle never reports corruption on a healthy store''.
+\item \textbf{Check.} Run a no-fault configuration, which must pass, and the fault configurations.
+\item \textbf{Counter-example to reality.} Reproduce the trace on the real code: with a system-call trace, a hand-built crash image, or a test. If the model overstated the problem, fix the model and record why. If the code is wrong, it is logged as a hole with an identifier. An invariant is never weakened to make a run pass.
+\item \textbf{Failing test first}, in the implementation language, committed while red and tagged with the hole identifier.
+\item \textbf{Fix the code.}
+\item \textbf{Update the model} to the fixed behaviour. The configuration that produced the counter-example is kept forever as a \emph{negative control}; a new configuration with the fix enabled must pass.
+\item \textbf{Gate.} A table of expected results, one line per configuration, is checked in continuous integration.
+\end{enumerate}
+
+The gate file is deliberately plain. Each line gives a module, a configuration and the expected outcome, either \code{green} or \code{cex:} followed by the invariant expected to fail:
+
+\begin{verbatim}
+  Commit.tla     Commit_Steady.cfg      green
+  Commit.tla     Commit_NoDirSync.cfg   cex:AckedSurvivesCrash
+  Reclaim.tla    Reclaim_Revoke.cfg     green
+  Reclaim.tla    Reclaim_Unfixed.cfg    cex:AckedNeverCollected
+\end{verbatim}
+
+\noindent (The names above are illustrative.) A run that turns from \code{green} to a counter-example fails the build. So does a run expected to produce a counter-example that passes: that means the model has lost the ability to see the defect. Every passing line must have a partner that proves the gate can fail: a configuration with the rule deliberately broken, the pre-fix behaviour, or a mutated test vector. Without negative controls a green gate says very little.
+
+A counter-example is short and readable. In the public lease example, a lease with a fencing token and bounded clock skew, removing the fencing check yields this six-step trace: \code{Grant(1)}, \code{Tick}, \code{Tick}, \code{Grant(2)}, \code{Write(2)}, \code{Write(1)}. The last step is a stale holder writing after a newer one. Translating such a trace into a test is mechanical, which is one reason the loop is cheap to run once the model exists.
+
+\section{Case studies}\label{sec:cases}
+
+All measurements in this paper come from one project: a storage engine written in Zig, providing crash-safe commit, concurrent readers with a single writer, space reclamation and streaming writes. Before this work it already had unit tests and crash tests. We describe the engine only as far as needed; it is otherwise anonymised.
+
+The method found 11 holes. All 11 are fixed. Table~\ref{tab:holes} lists them.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l Y Y@{}}
+\toprule
+ID & Found by & Property violated & Fix \\
+\midrule
+H-01 & \tla{} & Opening a store never needs manual repair. A power cut during creation left a directory that open rejected as corrupt forever. & Open resumes creation when only creation artefacts exist; root directory is flushed before serving. \\
+H-02 & \tla{} & A generation served after confirmation is never lost. After a failed \code{fsync}, a later confirm had nothing dirty to flush and confirmed bytes held only in the page cache. & Confirm re-reads the slot, checks identity, rewrites it, flushes file and directory. \\
+H-03 & \tla{} (+Lean, Bend~2) & The checker agrees with recovery. A torn slot write made the checker report corruption that recovery could repair. & An assumption, now a documented precondition checked at open. \\
+H-04 & \tla{} & A reader never reports corruption on a healthy store. Reader and writer raced across two files. & Bounded retry when the generation moved. \\
+H-05 & \tla{} & A reader sees only stable values. A record was visible before its flush; a reader served a value later rolled back. & A single small commit record published after the flush; readers replay only up to it. \\
+H-06 & \tla{} & A reader is not left stale. A failed write after an acknowledged commit lost the wake-up; the counter meant to expose this printed zero. & Real counter; the notification is owed and retried. A residual window is kept as a documented counter-example. \\
+H-07 & Bend~2 & Recovery reports what it did. The report said zero torn bytes when 74 were cut. & Report the real counts. \\
+H-08 & Bend~2 & A read handle said ``no recovery needed'' beside a tail a writer would repair. & Compute the flag read-only. \\
+H-09 & Bend~2 & An acknowledged object reads back intact. A short write left extra bytes that were later renamed into place. & Truncate to the accepted size before flush and rename. \\
+H-10 & \tla{} (+Lean) & An acknowledged put is never collected. A deduplicated put between plan and apply of a two-phase delete left the plan unchanged. & A put revokes any pending plan naming that address; apply reports a mismatch and the caller re-plans. \\
+H-11 & \tla{} & A deleted address is always reported as deleted. The directory entry of the ledger was flushed after the unlinks. & Flush ledger and directory before the first unlink. \\
+\bottomrule
+\end{tabularx}
+\caption{The 11 holes found in one storage engine. All are fixed; H-03 by an enforced precondition.}\label{tab:holes}
+\end{table}
+
+Three of them deserve a closer look, because each shows a different tool doing what the others cannot.
+
+\paragraph{H-05: a value that is served and then rolled back.} The writer appends a record to a journal and then flushes it. Between the append and the flush the record is already visible to other processes through the page cache. A reader that opens in that window replays the record and serves the value. If the flush then fails, the writer unwinds; the reader has served something that, by the engine's own account, never happened. No single process does anything wrong, and a test of either process alone passes. TLC found the interleaving because it tries every position of the reader's open relative to the writer's steps. The fix moved the commit point to a single 32-byte record written after the flush.
+
+\paragraph{H-10: a put that is acknowledged and then deleted.} Deletion is two-phase: a plan lists the objects to remove, and apply executes the plan if a hash of the plan still matches. Storage is content-addressed, so putting an object that is already stored is a no-op. If that object is already named in a pending plan, the no-op changes nothing the plan hash covers, and apply deletes an object whose put was just acknowledged. \tla{} found the order; a Lean lemma about deduplication states precisely why the guard did not see it. The property, the trace and the fix each fit in one sentence, yet the existing tests had not scheduled a put of an \emph{already stored} object between plan and apply.
+
+\paragraph{H-09: a short write.} A streaming write receives fewer bytes than requested from the operating system. The accepted size and running hash do not advance, but the bytes are in the temporary file. Later chunks continue; finish renames a file that is longer than what was accepted. The address is the hash of the accepted bytes, and reading it back fails the integrity check. This was found by a Bend~2 law over the stream model, not by \tla{}: it is a matter of exact byte counts, which the \tla{} models abstract away.
+
+\paragraph{Credit by tool.} \tla{} found eight holes (H-01 to H-06, H-10, H-11). Bend~2 alone found three (H-07, H-08, H-09), all of the kind ``the program's account of what it did differs from what it did''. Lean found none alone and supplied supporting proofs for two. One reported counter-example (H-01) was at first overstated by the model; reproducing it on the real code narrowed it to a lost rename after later steps had persisted. That correction is the loop working as intended.
+
+\paragraph{Size of the effort.} Table~\ref{tab:numbers} gives the measured figures. The code-level \tla{} suite has 5 modules and 34 configurations, of which 16 are expected to pass and 18 are intended counter-examples. Together they cover 549,737 distinct states; the largest single configuration has 484,892. The whole suite runs in 62.5 seconds of wall time on a 36-core machine with two TLC workers per run. The Lean part is 4 files and 49 theorems with no \code{sorry}. The Bend~2 part is 24 laws and 3 prediction tables and checks in 4.3 seconds.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measured quantity & Value \\
+\midrule
+Holes found / fixed / open & 11 / 11 / 0 \\
+Found by \tla{} / Bend~2 / Lean alone & 8 / 3 / 0 \\
+\tla{} modules / configurations & 5 / 34 \\
+\quad expected green / intended counter-examples & 16 / 18 \\
+Distinct states, all configurations & 549,737 \\
+Distinct states, largest configuration & 484,892 \\
+States to most counter-examples & 6 to 500 \\
+Wall time, all 34 configurations (36 cores, 2 workers per run) & 62.5 s \\
+Lean~4 files / theorems / \code{sorry} & 4 / 49 / 0 \\
+Bend~2 laws / prediction tables / time & 24 / 3 / 4.3 s \\
+Tests in the implementation language pinning the holes & 14 \\
+\midrule
+Bugs a conventional suite would have missed & \emph{not measured} \\
+\bottomrule
+\end{tabular}
+\caption{Measured figures from the one project studied. Versions: TLC 2026.11.03 on OpenJDK~21, Lean~4.22.0 (core only), Bend~2.0.40 on Bun~1.4.5.}\label{tab:numbers}
+\end{table}
+
+\paragraph{What we did not measure.} We did not measure how many of these 11 holes a conventional test suite, human-written or generated, would eventually have found. The engine already had unit and crash tests and these holes had survived them; several were reachable only through interleavings we would not have scheduled. That is an observation about one code base, not a controlled comparison. We also did not measure the engineering time spent writing the models.
+
+\section{Economics: mathematics versus generated tests}\label{sec:econ}
+
+The claim that mathematical checking does ``a hundred times more work'' than AI-written tests for the same money is a thesis. This section turns it into arithmetic that a reader can redo with their own numbers. \textbf{Token prices, tokens per test and the cost of authoring a specification are not in our data.} Every value for them below is an assumption chosen for illustration and marked as such.
+
+\subsection{What each unit of work covers}
+
+A test executes one behaviour: one schedule of events from one initial state. Let $s$ be the number of distinct system states it passes through. A model-checking run covers every reachable state of the bounded model; let $S$ be that number. The two are not the same kind of state. A test state is a state of the real program; a model state is a state of an abstraction. We return to this in Section~\ref{sec:limits}. With that caveat, $S/s$ is the number of tests that would be needed merely to \emph{visit} as many states as one run, assuming no two tests overlap, which is generous to the tests.
+
+\subsection{Cost model}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l Y l@{}}
+\toprule
+Symbol & Meaning & Value used \\
+\midrule
+$S$ & distinct states per full model-checking run & 549,737 (measured) \\
+$H$ & core-hours per full run & $\le 0.625$ (bound from measurement) \\
+$p$ & price of $10^6$ tokens, input and output blended & \$10 (assumption) \\
+$t$ & tokens consumed per accepted generated test, including reading context and repair rounds & 20,000 (assumption) \\
+$s$ & distinct states visited by one test & 50 (assumption) \\
+$W$ & tokens to write and debug the specifications, if a model writes them & $10^7$ (assumption) \\
+$r$ & price of one core-hour & \$0.05 (assumption) \\
+\bottomrule
+\end{tabularx}
+\caption{Parameters of the cost model. Only $S$ and the bound on $H$ come from our measurements.}\label{tab:params}
+\end{table}
+
+Table~\ref{tab:params} lists the parameters. The cost of $N$ generated tests, and the states they visit, are
+\[
+C_{\mathrm{AI}}(N) = N\,\frac{p\,t}{10^{6}}, \qquad \text{states visited} \le N s .
+\]
+The cost of specifications plus $k$ runs is
+\[
+C_{\mathrm{M}}(k) = \frac{p\,W}{10^{6}} + k\,r\,H .
+\]
+The bound on $H$ is $36 \text{ cores} \times 62.5\,\text{s} / 3600 = 0.625$ core-hours. It assumes every core was busy for the whole run. Actual CPU use was not recorded, so the true figure is lower.
+
+\paragraph{Marginal cost of one more state.} Once a specification exists, a further state costs CPU only:
+\[
+\frac{r\,H}{S} \le \frac{0.05 \times 0.625}{549{,}737} \approx 5.7 \times 10^{-8}\ \text{dollars per state (estimate).}
+\]
+For generated tests, a further state requires a further test:
+\[
+\frac{p\,t}{10^{6}\, s} = \frac{10 \times 20{,}000}{10^{6} \times 50} = 4 \times 10^{-3}\ \text{dollars per state (estimate).}
+\]
+The ratio is about $7 \times 10^{4}$. This is where the intuition of ``orders of magnitude'' comes from, and at the margin it is correct under these assumptions. It is also the less honest of the two comparisons, because it ignores the cost of writing the specification.
+
+\paragraph{Total cost for equal money.} Take one full run, $k=1$. Then $C_{\mathrm{M}} = \$100 + \$0.03 = \$100.03$. The same money buys $N = 100.03 / 0.20 \approx 500$ generated tests, visiting at most $500 \times 50 = 25{,}000$ states. The ratio of states covered is
+\[
+R = \frac{S}{N s} = \frac{549{,}737}{25{,}000} \approx 22 \quad \text{(estimate)}.
+\]
+When CPU cost is negligible beside authoring cost, as here, the token price cancels:
+\[
+R \approx \frac{S / s}{W / t}.
+\]
+In words: the advantage is the number of tests one run is worth, divided by the number of tests one could have generated with the tokens spent on the specification. The price of tokens does not enter. What enters is how large the explored state space is and how expensive the specification was.
+
+\paragraph{When is the ratio one hundred?} Under the assumptions of Table~\ref{tab:params}, $R = 100$ needs $S = 100 \times 500 \times 50 = 2.5 \times 10^{6}$ distinct states from the same specifications, that is, larger model constants and no new tokens. Extrapolating our measured rate linearly, that would cost about $2.84$ core-hours, or \$0.14. We did not run the suite at that size; the extrapolation is an estimate, and state spaces often grow faster than linearly in the constants while memory, not time, becomes the limit. State spaces of millions of states are routine for TLC, so we regard the figure as attainable. But the honest summary of our own measured run, under our own illustrative prices, is a factor of about twenty on first use, growing with each enlargement of the bounds at CPU cost only. Table~\ref{tab:sens} shows how $R$ moves with the assumptions.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario (all estimates) & $s$ & $W$ & $S$ & $R$ \\
+\midrule
+Base case & 50 & $10^{7}$ & 549,737 & 22 \\
+Longer tests & 200 & $10^{7}$ & 549,737 & 5.5 \\
+Shorter tests & 10 & $10^{7}$ & 549,737 & 110 \\
+Cheaper specification & 50 & $2 \times 10^{6}$ & 549,737 & 110 \\
+Costlier specification & 50 & $5 \times 10^{7}$ & 549,737 & 4.4 \\
+Larger constants (not run) & 50 & $10^{7}$ & $2.5 \times 10^{6}$ & 100 \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity of the equal-money coverage ratio $R \approx (S/s)/(W/t)$ with $t = 20{,}000$. Every row is an estimate; only $S = 549{,}737$ is measured.}\label{tab:sens}
+\end{table}
+
+\subsection{What the ratio leaves out}
+
+Three things make the comparison less favourable to mathematics than $R$ suggests, and two make it more favourable.
+
+Less favourable: (i) a generated test, once written, also re-runs for CPU only, so the token cost is a cost of \emph{obtaining} coverage, not of keeping it; (ii) a test exercises the real code, while a model exercises an abstraction that may be wrong; (iii) someone must understand the system well enough to model it, and that skill is scarcer than the ability to prompt for tests.
+
+More favourable: (iv) the states a model checker visits are all distinct and are \emph{all} the reachable ones within the bounds, while tests overlap heavily and cluster around expected behaviour, so $N s$ overstates what tests cover; (v) a model-checking run that passes is a statement about every behaviour within the bounds, which no number of tests provides.
+
+The most useful reading of the numbers is not ``replace tests with models''. It is that the model tells you \emph{which} tests are worth writing. In the project studied, eleven holes led to fourteen tests in the implementation language. Each of those tests pins a real defect. The tokens, or hours, spent on tests went to fourteen that matter, not to thousands that restate what the code already does.
+
+\section{Where AI helps, and where mathematics must decide}\label{sec:ai}
+
+None of this is an argument against using language models. It is an argument about which role they are given.
+
+\paragraph{Where a model helps.} Drafting a \tla{} module from code and a description of the protocol. Proposing invariants in the product's vocabulary. Translating a counter-example trace into a test in the implementation language, which is largely mechanical. Explaining a trace to an engineer who does not read \tla{}. Drafting Lean proofs, where the checker rejects anything that is not a proof. Keeping specification headers in step with the code they name. In all of these the model's output is \emph{checked by something that cannot be persuaded}: the model checker, the proof kernel, the compiler, the byte-for-byte comparison.
+
+\paragraph{Where mathematics must decide.} Whether a property holds. Whether a fix is a fix. Whether a release may proceed. A language model asked ``is this commit protocol crash-safe?'' produces a plausible answer with no guarantee, and the same model asked to test its own code shares the assumptions that produced the defect. The verdict has to come from a procedure whose result does not depend on phrasing, temperature or context length. A model checker run twice on the same input gives the same answer.
+
+There are specific risks in letting a model write specifications. It may write a specification that mirrors the code, including its defect, so that the two agree. It may weaken an invariant to make a run pass. It may model a kinder environment than the real one. The loop's rules exist to counter these: properties are stated in the product's words and reviewed by a person, an invariant is never weakened to go green, every green line needs a negative control, and every counter-example is reproduced on the real code before it is believed.
+
+The division is therefore: \emph{generation is cheap and fallible, so let models generate; judgement must be exact, so let mathematics judge.}
+
+\section{Serving and deploying}\label{sec:deploy}
+
+This section is practice and proposal. We report what we do and what we recommend; we have no measurements of its effect on production incidents and claim none.
+
+The question is how code that is meant to last should be shipped and run, when much of it was drafted by a machine. Our answer is that the evidence of checking should be a build artefact like any other, produced deterministically, required by the deployment gate, and delivered with the release.
+
+\paragraph{Deterministic builds of the checks.} The verdict of a gate must not depend on when or where it ran. That requires pinned tools: an exact TLC release and Java major version, a Lean toolchain file, an exact Bend~2 tag and runtime version, an exact compiler for the implementation. Model checking with fixed constants is deterministic in its verdict. Proof checking is deterministic. Anything that is not (for example simulation mode with a random seed) is kept out of the gate or run with a recorded seed.
+
+\paragraph{A gate before deploy.} One entry point runs, in order: the \tla{} gate against the table of expected results, the Lean gate, the Bend~2 gate, and the tests in the implementation language that replay the prediction tables. A deployment pipeline should refuse to promote a build for which this entry point did not pass on the exact commit being promoted. Because the full \tla{} suite ran in about a minute in our case, it can run on every change to the modelled code, not nightly.
+
+\paragraph{Artefacts that travel with the release.} We propose that a release of stateful software carries: (a) the table of expected results and the log of the run that matched it; (b) the list of holes with status, each naming the configuration that found it and the test that pins it; (c) the prediction tables and the digest that ties them to the tests; (d) the commit of the specifications and the commit of the code they name; (e) the versions of all checking tools. With these, an operator or auditor can answer ``what was checked, against what, with which assumptions'' without access to the authors. This is in the spirit of a software bill of materials, extended from \emph{what is in the build} to \emph{what was established about it}.
+
+\paragraph{Assumptions become runtime checks.} A model is checked under stated environment assumptions. Where an assumption can be tested on the serving machine, the program should test it at start-up and refuse to serve if it fails. Hole H-03 is our example: the model showed that correctness depends on a slot write being atomic at the device, and the fix was to document the requirement and check the block size at open. An assumption that cannot be checked at runtime belongs in the operator documentation in the same words as in the specification.
+
+\paragraph{Serving.} Properties proved of the design constrain how the system may be operated. If the model has one writer, deployment must guarantee one writer, by a lease with a fencing token or by construction. If the model's guarantees hold only when directory flushes are honoured, the storage layer under the deployment must honour them. The specification is thus also an operating contract, and a change of platform (a different file system, a network volume, a container storage driver) is a change that should re-open the relevant configuration switches before roll-out.
+
+\paragraph{Change control for generated code.} When a model proposes a change to code that a specification names, the header mismatch (the specification names an older commit) should fail the gate until a person or the model re-checks the specification against the new code. This keeps the pace of generated change from silently outrunning what was verified.
+
+\section{Practical requirements}\label{sec:req}
+
+\paragraph{Processing power and memory.} The method needs a lot of both. Explicit-state model checking stores a fingerprint of every distinct state and a queue of states still to expand. Memory use grows linearly with the number of distinct states and time grows with the number of states times the number of enabled actions. Our suite is small by the standards of the field and fits in a 2\,GB Java heap per run, but only because the constants are small; one more process or one more crash point can multiply the state count by ten or more. Teams should plan for a machine with many cores and tens of gigabytes of memory dedicated to checking, and should expect to want more. TLC scales across cores with worker threads, and independent configurations run in parallel, which is how 34 configurations finish in about a minute.
+
+\paragraph{CPU features.} Standard x86-64 and ARM processors work. We expect processors with wide vector instructions (AVX2, AVX-512) to do better, for a stated reason: state-space search spends much of its time hashing states into fingerprints, comparing and copying state vectors, and collecting garbage, and modern runtimes (the Java virtual machine's compiler and collector, native hashing code) use vector instructions for exactly these operations when the processor offers them. \textbf{This is an expectation, not a measurement.} We did not benchmark the same suite with and without vector instructions. The one measured fact we have about AVX is of a different kind: the prebuilt Bend~2 binary required AVX2, the continuous-integration machine did not provide it, and we therefore built Bend~2 version 2.0.40 from source and ran it on the Bun runtime. Anyone planning checking infrastructure on older or virtualised hardware should verify instruction-set support before relying on prebuilt tools.
+
+\paragraph{People.} Someone must understand the code well enough to say what it promises. The learning curve of \tla{} is real but short for engineers who already reason about state machines; Lean is steeper. Language models reduce the cost of syntax but not the cost of knowing what the property should be.
+
+\paragraph{Where it fits.} Storage engines, databases, write-ahead logs, caches with invalidation, queues, replication and consensus, leases and locks, two-phase operations, idempotent payment and ledger flows, migrations and upgrades that must survive a crash. Where it does not: user-interface code, plain create-read-update-delete services, code that changes weekly, glue, and the behaviour of third parties that cannot be modelled. Spend it where failure is silent data loss or a wrong acknowledgment.
+
+\section{Limitations and threats to validity}\label{sec:limits}
+
+\paragraph{One project.} All measurements come from one storage engine, one team and one period. The count of holes, the split between tools and the running times may not transfer. A different code base may yield nothing, or much more.
+
+\paragraph{No control group.} We did not run a comparison in which the same engine was tested for an equal budget by generated tests alone. The statement that existing tests had not found these holes is true; the statement that no test suite would have is not something we can make.
+
+\paragraph{Bounded models.} TLC explored instances with small constants. A property that holds for two readers and three crash points is not thereby proved for twenty. The small-scope observation of Yuan et al.\ \cite{yuan2014} and our own counter-example sizes suggest most defects appear in small instances; this is evidence, not proof.
+
+\paragraph{The model is not the code.} A specification can be faithful, optimistic or simply wrong. One of our eleven counter-examples was at first overstated by the model. We reduce the gap by naming code and commit in each specification, by reproducing every counter-example on the real code, and by replaying Bend~2 prediction tables against the real binaries, but the gap does not close. Verified implementations such as seL4 \cite{sel4} and CompCert \cite{compcert} close it at a cost far beyond what we describe.
+
+\paragraph{Proofs cover abstractions.} The Lean theorems are about functions written in Lean that mirror rules in the implementation. Nothing mechanically ties the two together.
+
+\paragraph{Bend 2 is young.} We pinned one version and treat its gate as advisory. Its laws are finite scenarios. A future version may change syntax or semantics.
+
+\paragraph{The cost model.} Token price, tokens per test, states per test and specification cost are assumptions. The comparison of model states with test states is loose. We show the arithmetic so that it can be redone, and Table~\ref{tab:sens} shows that plausible parameters move the ratio between about four and about one hundred. Engineering time is not priced at all.
+
+\paragraph{Records decay.} Our own index of holes went stale at one point, showing fixed holes as open. Such ledgers should be generated or checked in continuous integration.
+
+\paragraph{Author bias.} The author designed the method and reports on it. The repository is public so that others can check the examples and disagree.
+
+\section{Related work}\label{sec:related}
+
+The use of \tla{} on production systems is well documented. Newcombe et al.\ describe its adoption at Amazon Web Services, where model checking found subtle defects in systems including S3 and DynamoDB that had passed extensive testing and review \cite{aws2015}. Hackett, Rowe and Kuppe used \tla{} to specify the consistency behaviour of Azure Cosmos DB \cite{cosmos2023}. Our use is smaller in scale and closer to the code: specifications name functions and commits, and crash points and durability outcomes are first-class.
+
+Bornholt et al.\ validated a key-value storage node of Amazon S3 with what they call lightweight formal methods: executable reference models, property-based testing against them, and targeted model checking, chosen so that ordinary engineers could maintain them \cite{s3sosp2021}. Our Bend~2 prediction tables are in the same spirit as their reference models; the difference is that our models also carry machine-checked laws, and that we add a design-level exhaustive search with \tla{}.
+
+Model checking as a discipline is surveyed by Clarke, Emerson and Sifakis \cite{modelchecking2009}. TLC is described by Yu, Manolios and Lamport \cite{tlc1999}; SPIN, by Holzmann, is the classic explicit-state checker for concurrent protocols \cite{spin}. Property-based testing began with QuickCheck \cite{quickcheck}. Jepsen, by Kingsbury, tests deployed distributed systems under injected faults and has repeatedly found violations of claimed guarantees \cite{jepsen}; it works on the running system where we work on the design and the single node, and the two are complementary.
+
+On crash consistency, Pillai et al.\ \cite{pillai2014} and Rebello et al.\ \cite{rebello2020} established how far real file-system behaviour is from what applications assume; two of our holes (H-02, H-11) are instances of exactly the behaviours they describe. Full functional verification, as in seL4 \cite{sel4} and CompCert \cite{compcert}, gives far stronger guarantees than anything here and requires far more effort. Lean~4 is described by de Moura and Ullrich \cite{lean4}; Bend is developed in the open \cite{bend}.
+
+What we add to this body of work is modest: a specific three-tool loop with negative controls and a plain gate file, a measured record on one code base with the limits stated, an explicit cost comparison with token-priced test generation, and a proposal for carrying the artefacts into deployment.
+
+\section{Conclusion}
+
+Generative models have made code cheap to write. They have not made it cheap to know whether stateful code is correct, and asking the same models for tests does not change that: each test is one schedule, priced in tokens, chosen by the same imagination that wrote the defect. Mathematics offers a different kind of check. A model checker enumerates, a proof kernel verifies, an executable model predicts, and none of them can be talked into a verdict.
+
+On one storage engine with existing tests, a loop built on \tla{}, Lean~4 and Bend~2 found eleven defects, each reproduced on real code, pinned by a failing test and fixed. The full model-checking suite covers about half a million distinct states in about a minute. Under stated, illustrative assumptions, that is roughly twenty times the state coverage that the same money buys in generated tests, and the ratio grows with the bounds at CPU cost alone; whether it reaches one hundred depends on parameters we have shown and the reader can replace.
+
+The method is not free. It needs machines with many cores and much memory, people who can state what the code promises, and the discipline to keep models and code together. It does not replace tests; it decides which tests are worth writing, and it leaves behind a gate that travels with the release. We think that is the right use of both kinds of tool: let models write, and let mathematics decide.
+
+The method, examples and tooling are available at\newline \url{https://github.com/Eris-Margeta/holy-trinity-testing}.
+
+\paragraph{Acknowledgements and disclosure.} The tools used here are the work of their authors and communities: \tla{} and TLC, Lean~4, and Bend~2. Language models were used in drafting specifications, tests and parts of this text; every reported number was produced by the tools named in Table~\ref{tab:numbers}, and the author is responsible for all statements.
+
+\input{main.bbl}
+
+\vfill
+\begin{center}
+\href{https://tejl.com}{\includegraphics[height=0.8cm]{figures/tejl-logo.pdf}}\\[0.5em]
+\small tejl\quad\textperiodcentered\quad \href{https://tejl.com}{https://tejl.com}\quad\textperiodcentered\quad \href{https://tejl.hr}{https://tejl.hr}\quad\textperiodcentered\quad \href{https://tejl.si}{https://tejl.si}
+\end{center}
+
+\end{document}

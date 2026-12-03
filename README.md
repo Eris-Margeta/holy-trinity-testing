@@ -9,6 +9,10 @@
   <a href="https://github.com/Eris-Margeta/holy-trinity-testing/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Eris-Margeta/holy-trinity-testing/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
+<p align="center">
+  <strong>Whitepaper:</strong> <a href="paper/holy-trinity-whitepaper.pdf"><strong>Serving, deploying, and testing enterprise code in the generative AI era</strong> (PDF, 14 pages)</a>
+</p>
+
 # Holy Trinity Testing
 
 **Your tests check the orders you thought of. The bugs live in the ones you didn't.**

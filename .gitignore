@@ -5,3 +5,4 @@ __pycache__/
 states/
 *_TTrace_*
 .DS_Store
+paper/ref/

@@ -1,0 +1,88 @@
+\begin{thebibliography}{99}
+
+\bibitem{aws2015}
+C.~Newcombe, T.~Rath, F.~Zhang, B.~Munteanu, M.~Brooker, and M.~Deardeuff.
+\newblock How {Amazon Web Services} uses formal methods.
+\newblock \emph{Communications of the ACM}, 58(4):66--73, 2015.
+
+\bibitem{lamport2002}
+L.~Lamport.
+\newblock \emph{Specifying Systems: The {TLA+} Language and Tools for Hardware and Software Engineers}.
+\newblock Addison-Wesley, 2002.
+
+\bibitem{lamport1994}
+L.~Lamport.
+\newblock The temporal logic of actions.
+\newblock \emph{ACM Transactions on Programming Languages and Systems}, 16(3):872--923, 1994.
+
+\bibitem{tlc1999}
+Y.~Yu, P.~Manolios, and L.~Lamport.
+\newblock Model checking {TLA+} specifications.
+\newblock In \emph{Correct Hardware Design and Verification Methods (CHARME)}, LNCS 1703, pages 54--66. Springer, 1999.
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich.
+\newblock The {Lean}~4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, LNCS 12699, pages 625--635. Springer, 2021.
+
+\bibitem{bend}
+{HigherOrderCO}.
+\newblock Bend (source repository).
+\newblock \url{https://github.com/HigherOrderCO/Bend}. Version 2.0.40 was used in this work.
+
+\bibitem{quickcheck}
+K.~Claessen and J.~Hughes.
+\newblock {QuickCheck}: a lightweight tool for random testing of {Haskell} programs.
+\newblock In \emph{Proceedings of the 5th ACM SIGPLAN International Conference on Functional Programming (ICFP)}, pages 268--279, 2000.
+
+\bibitem{s3sosp2021}
+J.~Bornholt, R.~Joshi, V.~Astrauskas, B.~Cully, B.~Kragl, S.~Markle, K.~Sauri, D.~Schleit, G.~Slatton, S.~Tasiran, J.~Van~Geffen, and A.~Warfield.
+\newblock Using lightweight formal methods to validate a key-value storage node in {Amazon S3}.
+\newblock In \emph{Proceedings of the 28th ACM Symposium on Operating Systems Principles (SOSP)}, 2021.
+
+\bibitem{cosmos2023}
+A.~F.~Hackett, J.~Rowe, and M.~A.~Kuppe.
+\newblock Understanding inconsistency in {Azure Cosmos DB} with {TLA+}.
+\newblock In \emph{IEEE/ACM 45th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)}, 2023.
+
+\bibitem{pillai2014}
+T.~S.~Pillai, V.~Chidambaram, R.~Alagappan, S.~Al-Kiswany, A.~C.~Arpaci-Dusseau, and R.~H.~Arpaci-Dusseau.
+\newblock All file systems are not created equal: on the complexity of crafting crash-consistent applications.
+\newblock In \emph{11th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, pages 433--448, 2014.
+
+\bibitem{rebello2020}
+A.~Rebello, Y.~Patel, R.~Alagappan, A.~C.~Arpaci-Dusseau, and R.~H.~Arpaci-Dusseau.
+\newblock Can applications recover from fsync failures?
+\newblock In \emph{2020 USENIX Annual Technical Conference (USENIX ATC)}, 2020.
+
+\bibitem{yuan2014}
+D.~Yuan, Y.~Luo, X.~Zhuang, G.~R.~Rodrigues, X.~Zhao, Y.~Zhang, P.~U.~Jain, and M.~Stumm.
+\newblock Simple testing can prevent most critical failures: an analysis of production failures in distributed data-intensive systems.
+\newblock In \emph{11th USENIX Symposium on Operating Systems Design and Implementation (OSDI)}, pages 249--265, 2014.
+
+\bibitem{sel4}
+G.~Klein, K.~Elphinstone, G.~Heiser, J.~Andronick, D.~Cock, P.~Derrin, D.~Elkaduwe, K.~Engelhardt, R.~Kolanski, M.~Norrish, T.~Sewell, H.~Tuch, and S.~Winwood.
+\newblock {seL4}: formal verification of an {OS} kernel.
+\newblock In \emph{Proceedings of the 22nd ACM Symposium on Operating Systems Principles (SOSP)}, pages 207--220, 2009.
+
+\bibitem{compcert}
+X.~Leroy.
+\newblock Formal verification of a realistic compiler.
+\newblock \emph{Communications of the ACM}, 52(7):107--115, 2009.
+
+\bibitem{spin}
+G.~J.~Holzmann.
+\newblock The model checker {SPIN}.
+\newblock \emph{IEEE Transactions on Software Engineering}, 23(5):279--295, 1997.
+
+\bibitem{modelchecking2009}
+E.~M.~Clarke, E.~A.~Emerson, and J.~Sifakis.
+\newblock Model checking: algorithmic verification and debugging.
+\newblock \emph{Communications of the ACM}, 52(11):74--84, 2009.
+
+\bibitem{jepsen}
+K.~Kingsbury.
+\newblock Jepsen: analyses of the safety of distributed systems.
+\newblock \url{https://jepsen.io}.
+
+\end{thebibliography}
