@@ -1,57 +1,68 @@
 % Serving, deploying, and testing enterprise code in the generative AI era
 % Plain pdflatex source. Bibliography is shipped as main.bbl.
 \ifdefined\pdfminorversion\pdfminorversion=7\fi
-\documentclass[11pt,a4paper]{article}
+\documentclass[9pt,letterpaper,twocolumn]{extarticle}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathptmx}
-\usepackage[a4paper,margin=1in,footskip=0.5in]{geometry}
 \usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage[letterpaper,left=0.75in,right=0.75in,top=1in,bottom=1in,columnsep=24pt,footskip=0.42in]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage{xcolor}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{
   pdftitle={Serving, deploying, and testing enterprise code in the generative AI era},
   pdfauthor={Eris Margeta Kurdali},
   pdfsubject={Formal methods as the test oracle for stateful software: TLA+, Lean 4 and Bend 2},
   pdfkeywords={formal methods, TLA+, model checking, Lean 4, Bend 2, crash consistency, software testing, generative AI, deployment}
 }
-\newcommand{\tejllinks}{\href{https://tejl.com}{tejl.com}\,\textperiodcentered\,\href{https://tejl.hr}{tejl.hr}\,\textperiodcentered\,\href{https://tejl.si}{tejl.si}}
+\newcommand{\tejllinks}{\href{https://tejl.com}{tejl.com}\,\textbullet\,\href{https://tejl.hr}{tejl.hr}\,\textbullet\,\href{https://tejl.si}{tejl.si}}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyfoot[L]{\footnotesize \tejllinks}
-\fancyfoot[C]{\footnotesize \thepage}
+\fancyfoot[C]{\normalsize \thepage}
 \fancyfoot[R]{\footnotesize E.~Margeta Kurdali, 2026}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize \tejllinks}\fancyfoot[C]{\footnotesize \thepage}\fancyfoot[R]{\footnotesize E.~Margeta Kurdali, 2026}}
-\setlength{\parskip}{0.35em}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\footnotesize \tejllinks}\fancyfoot[C]{\normalsize \thepage}\fancyfoot[R]{\footnotesize E.~Margeta Kurdali, 2026}}
+\titleformat{\section}{\fontsize{11}{13}\selectfont\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\fontsize{10}{12}\selectfont\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.3em plus 0.3em minus 0.2em}{0.45em}
+\titlespacing*{\subsection}{0pt}{1.0em plus 0.3em minus 0.2em}{0.35em}
+\titlespacing*{\paragraph}{0pt}{0.6em plus 0.2em minus 0.1em}{0.7em}
+\makeatletter
+\def\verbatim@font{\fontsize{6.6}{8}\selectfont\ttfamily}
+\makeatother
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\emergencystretch=1.5em
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\tla}{TLA\textsuperscript{+}}
 \newcommand{\code}[1]{\texttt{#1}}
 
 \begin{document}
 
+\twocolumn[{%
 \begin{center}
-\href{https://tejl.com}{\includegraphics[height=1.25cm]{figures/tejl-logo.pdf}}\\[1.4em]
-{\LARGE\bfseries Serving, deploying, and testing enterprise code\\[0.2em] in the generative AI era\par}
-\vspace{1.1em}
-{\large Eris Margeta Kurdali}\\[0.3em]
-tejl\\[0.2em]
-\href{mailto:eris.margeta@gmail.com}{eris.margeta@gmail.com}\\[0.3em]
-\href{https://tejl.com}{https://tejl.com}\quad\textperiodcentered\quad
-\href{https://tejl.hr}{https://tejl.hr}\quad\textperiodcentered\quad
-\href{https://tejl.si}{https://tejl.si}\\[0.6em]
-December 2026
+\href{https://tejl.com}{\includegraphics[height=0.9cm]{figures/tejl-logo.pdf}}\\[1.3em]
+{\fontsize{18}{22}\selectfont\bfseries Serving, deploying, and testing enterprise code\\ in the generative AI era\par}
+\vspace{1.2em}
+{\fontsize{12}{14}\selectfont Eris Margeta Kurdali\par}
+\vspace{0.55em}
+{\fontsize{10}{12}\selectfont tejl\par}
+\vspace{0.15em}
+{\normalsize \href{mailto:eris.margeta@gmail.com}{eris.margeta@gmail.com}\ \ \textbullet\ \ \href{https://tejl.com}{tejl.com}\ \ \textbullet\ \ \href{https://tejl.hr}{tejl.hr}\ \ \textbullet\ \ \href{https://tejl.si}{tejl.si}\par}
 \end{center}
+\vspace{2.2em}
+}]
 
-\begin{abstract}
-\noindent
+\section*{Abstract}
 Language models now write a large share of new code, and they are also asked to write the tests for it. For stateful software (storage engines, databases, queues, ledgers, protocols) this is the wrong division of labour: the defects that matter live in interleavings, crash points and boundary conditions that neither a person nor a model thinks to schedule, and every additional generated test is paid for in tokens. We argue that such code should be judged by mathematics instead. We describe a working method that combines three tools: \tla{} with the TLC model checker for orderings, Lean~4 for decision rules that must hold for all inputs, and Bend~2 for executable models whose predictions are replayed against the real binaries. A counter-example is reproduced on the real code, pinned as a failing test, fixed, and kept as a regression gate. On one storage engine that already had unit and crash tests, the method found 11 defects, all now fixed: 8 by \tla{}, 3 by Bend~2, none by Lean alone. The whole \tla{} suite (34 configurations, 549,737 distinct states) runs in 62.5 seconds on one machine. We give an explicit cost model comparing token-priced test generation with CPU-priced state-space search, label every estimate as an estimate, and show under which parameters a claim such as ``one hundred times more checking for the same money'' holds and under which it does not. We then describe, as practice and proposal rather than as measured result, how the check artefacts should travel with a release through build, deployment gate and serving. We state the limits plainly: models are bounded, proofs cover abstractions, and we did not measure what a conventional test suite would have missed.
-\end{abstract}
 
 \section{Introduction}
 
@@ -85,7 +96,7 @@ The difficulty is therefore not depth. It is that the unlucky order has to be fo
 
 Each tool answers a different question. Table~\ref{tab:roles} summarises the division.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
@@ -100,7 +111,7 @@ Bend~2 & Does the real program do what the model predicts on these exact inputs?
 \bottomrule
 \end{tabularx}
 \caption{Roles of the three tools as we used them.}\label{tab:roles}
-\end{table}
+\end{table*}
 
 \paragraph{\tla{} and TLC.} \tla{} \cite{lamport1994,lamport2002} describes a system as a state machine: an initial condition and a next-state relation built from named actions. TLC \cite{tlc1999} enumerates the reachable states of a finite instance and checks invariants on each. In our use, a module models one protocol of the code (commit, creation, reader versus writer, reclamation) as the product of three things: the steps of each process, the points at which a crash may occur, and the durability outcomes of each file and directory operation. Environment assumptions, such as ``\code{fsync} may fail and leave pages clean'' or ``a sector write may tear'', are switches in the configuration file, so the same module can be checked under a kind environment and a hostile one. The header of each module names the source file, the function and the commit it models.
 
@@ -114,11 +125,11 @@ Bend~2 & Does the real program do what the model predicts on these exact inputs?
 
 The tools matter less than the discipline around them. Figure~\ref{fig:loop} shows the loop.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/loop.pdf}
+\includegraphics[width=0.8\textwidth]{figures/loop.pdf}
 \caption{The loop. Shaded steps happen in the models, white steps in the real code. A counter-example is never accepted on the model's word: it is first reproduced on the real code. If it cannot be reproduced, the model was wrong and is corrected.}\label{fig:loop}
-\end{figure}
+\end{figure*}
 
 \begin{enumerate}
 \item \textbf{Pick the risky surface.} Places where a crash, a retry, a second process or an ordering decision can change what has been acknowledged: commit, creation and upgrade, reader versus writer, delete and reclaim, status reports.
@@ -150,7 +161,7 @@ All measurements in this paper come from one project: a storage engine written i
 
 The method found 11 holes. All 11 are fixed. Table~\ref{tab:holes} lists them.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \footnotesize
 \begin{tabularx}{\textwidth}{@{}l l Y Y@{}}
@@ -171,7 +182,7 @@ H-11 & \tla{} & A deleted address is always reported as deleted. The directory e
 \bottomrule
 \end{tabularx}
 \caption{The 11 holes found in one storage engine. All are fixed; H-03 by an enforced precondition.}\label{tab:holes}
-\end{table}
+\end{table*}
 
 Three of them deserve a closer look, because each shows a different tool doing what the others cannot.
 
@@ -188,7 +199,7 @@ Three of them deserve a closer look, because each shows a different tool doing w
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}lr@{}}
+\begin{tabularx}{\columnwidth}{@{}Yr@{}}
 \toprule
 Measured quantity & Value \\
 \midrule
@@ -206,7 +217,7 @@ Tests in the implementation language pinning the holes & 14 \\
 \midrule
 Bugs a conventional suite would have missed & \emph{not measured} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Measured figures from the one project studied. Versions: TLC 2026.11.03 on OpenJDK~21, Lean~4.22.0 (core only), Bend~2.0.40 on Bun~1.4.5.}\label{tab:numbers}
 \end{table}
 
@@ -222,7 +233,7 @@ A test executes one behaviour: one schedule of events from one initial state. Le
 
 \subsection{Cost model}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
 \begin{tabularx}{\textwidth}{@{}l Y l@{}}
@@ -239,7 +250,7 @@ $r$ & price of one core-hour & \$0.05 (assumption) \\
 \bottomrule
 \end{tabularx}
 \caption{Parameters of the cost model. Only $S$ and the bound on $H$ come from our measurements.}\label{tab:params}
-\end{table}
+\end{table*}
 
 Table~\ref{tab:params} lists the parameters. The cost of $N$ generated tests, and the states they visit, are
 \[
@@ -381,7 +392,7 @@ On one storage engine with existing tests, a loop built on \tla{}, Lean~4 and Be
 
 The method is not free. It needs machines with many cores and much memory, people who can state what the code promises, and the discipline to keep models and code together. It does not replace tests; it decides which tests are worth writing, and it leaves behind a gate that travels with the release. We think that is the right use of both kinds of tool: let models write, and let mathematics decide.
 
-The method, examples and tooling are available at\newline \url{https://github.com/Eris-Margeta/holy-trinity-testing}.
+The method, examples and tooling are available at\newline {\small\url{https://github.com/Eris-Margeta/holy-trinity-testing}}.
 
 \paragraph{Acknowledgements and disclosure.} The tools used here are the work of their authors and communities: \tla{} and TLC, Lean~4, and Bend~2. Language models were used in drafting specifications, tests and parts of this text; every reported number was produced by the tools named in Table~\ref{tab:numbers}, and the author is responsible for all statements.
 

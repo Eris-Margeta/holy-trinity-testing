@@ -27,8 +27,8 @@ L.~de~Moura and S.~Ullrich.
 
 \bibitem{bend}
 {HigherOrderCO}.
-\newblock Bend (source repository).
-\newblock \url{https://github.com/HigherOrderCO/Bend}. Version 2.0.40 was used in this work.
+\newblock Bend~2 (source repository \texttt{Bend}, directory \texttt{bend2/}).
+\newblock \url{https://github.com/HigherOrderCO/Bend/tree/v2.0.40/bend2}. Version 2.0.40 (tag \texttt{v2.0.40}), built from source and run on Bun~1.4.5, was used in this work.
 
 \bibitem{quickcheck}
 K.~Claessen and J.~Hughes.

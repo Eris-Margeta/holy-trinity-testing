@@ -3,8 +3,9 @@
 
 Usage: python make-soft.py holy-trinity-whitepaper-clean.pdf holy-trinity-whitepaper.pdf
 
-Each page of the clean PDF is rendered to an image and given a simulated print
-finish (warm paper, soft ink, light grain, a very small skew). This is a
+Each page of the clean PDF is rendered to an image at 300 dpi and given a light
+simulated print finish: near-white paper, slightly soft ink with a small ink
+gain, and a very fine grain. Colour (the blue links) is kept. This is a
 simulated finish, not a genuine scan. The page keeps an invisible text layer
 (so the PDF stays searchable) and every link annotation of the clean PDF.
 
@@ -17,37 +18,30 @@ import numpy as np
 import pymupdf
 from PIL import Image, ImageFilter
 
-DPI = 150
-PAPER = np.array([247, 242, 230], dtype=np.float32)   # warm paper
-INK = np.array([38, 34, 32], dtype=np.float32)        # soft black
+DPI = 300
+PAPER = 253.5        # near-white, neutral paper
+BLUR = 0.45          # px at 300 dpi: soft ink edge
+GAIN = 1.10          # ink gain: mid-tones a little heavier
+GRAIN = 0.55         # standard deviation of the paper grain, in 8-bit levels
+QUALITY = 78
 SEED = 20261203
 
 
-def finish(pix, rng, page_no):
-    grey = Image.frombytes('RGB', (pix.width, pix.height), pix.samples).convert('L')
-    angle = float(rng.uniform(-0.14, 0.14))
-    grey = grey.rotate(angle, resample=Image.BICUBIC, fillcolor=255)
-    grey = grey.filter(ImageFilter.GaussianBlur(0.55))
-    a = np.asarray(grey, dtype=np.float32) / 255.0      # 1 = paper, 0 = ink
-    h, w = a.shape
-    # ink gain: slightly heavier, uneven print
-    low = rng.normal(0.0, 1.0, (h // 48 + 2, w // 48 + 2)).astype(np.float32)
+def finish(pix, rng):
+    img = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
+    img = img.filter(ImageFilter.GaussianBlur(BLUR))
+    a = np.asarray(img, dtype=np.float32) / 255.0       # 1 = paper, 0 = ink
+    h, w = a.shape[:2]
+    # ink gain, very slightly uneven across the page
+    low = rng.normal(0.0, 1.0, (h // 96 + 2, w // 96 + 2)).astype(np.float32)
     low = np.asarray(Image.fromarray(low).resize((w, h), Image.BICUBIC))
-    a = np.clip((a - 0.06) / 0.94, 0, 1) ** (1.12 + 0.05 * low)
-    rgb = INK + (PAPER - INK) * a[..., None]
-    # paper mottling (low frequency) and grain (high frequency)
-    rgb += (low * 1.6)[..., None]
-    rgb += rng.normal(0.0, 2.6, (h, w, 1)).astype(np.float32)
-    # soft shading towards the edges, a little stronger at the binding side
-    y = np.linspace(-1, 1, h, dtype=np.float32)[:, None]
-    x = np.linspace(-1, 1, w, dtype=np.float32)[None, :]
-    shade = 1.0 - 0.035 * (x ** 4 + y ** 4)
-    side = x if page_no % 2 else -x
-    shade -= 0.02 * np.clip(side - 0.8, 0, 1) / 0.2
-    rgb *= shade[..., None]
-    img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), 'RGB')
+    a = np.clip((a - 0.015) / 0.985, 0, 1) ** (GAIN + 0.02 * low)[..., None]
+    rgb = a * PAPER
+    # fine paper grain, the same on the three channels
+    rgb += rng.normal(0.0, GRAIN, (h, w, 1)).astype(np.float32)
+    out = Image.fromarray(np.clip(rgb + 0.5, 0, 255).astype(np.uint8), 'RGB')
     buf = io.BytesIO()
-    img.save(buf, 'JPEG', quality=74, optimize=True, subsampling=1)
+    out.save(buf, 'JPEG', quality=QUALITY, optimize=True, subsampling=2)
     return buf.getvalue()
 
 
@@ -55,11 +49,11 @@ def main(src_path, dst_path):
     rng = np.random.default_rng(SEED)
     src = pymupdf.open(src_path)
     dst = pymupdf.open()
-    for no, page in enumerate(src):
+    for page in src:
         rect = page.rect
         pix = page.get_pixmap(dpi=DPI, colorspace=pymupdf.csRGB, alpha=False)
         new = dst.new_page(width=rect.width, height=rect.height)
-        new.insert_image(rect, stream=finish(pix, rng, no))
+        new.insert_image(rect, stream=finish(pix, rng))
         # invisible, searchable text layer
         for block in page.get_text('dict')['blocks']:
             for line in block.get('lines', []):

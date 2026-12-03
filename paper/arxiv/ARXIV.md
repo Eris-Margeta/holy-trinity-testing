@@ -14,8 +14,8 @@ figures/tejl-logo.pdf
 ```
 
 - Engine: **pdfLaTeX**. Main file: `main.tex`. No BibTeX run is needed: the bibliography is in `main.bbl` and is read with `\input{main.bbl}`.
-- Checked: compiles from a clean copy of these four files alone with pdfTeX 1.40.29 (TeX Live 2026), three passes, no errors, no warnings, no overfull boxes, 14 pages. It also compiles with Tectonic 0.15 (XeTeX).
-- Packages used: fontenc, inputenc, mathptmx, geometry, amsmath, graphicx, booktabs, tabularx, array, fancyhdr, xcolor, hyperref. All are in a standard TeX Live.
+- Checked: compiles from a clean copy of these four files alone with pdfTeX 1.40.29 (TeX Live 2026), three passes, no errors, no overfull boxes, 8 pages (two-column, US Letter).
+- Class `extarticle` (extsizes, 9pt, two-column). Packages used: fontenc, inputenc, amsmath, newtxtext, newtxmath, geometry, graphicx, booktabs, tabularx, array, fancyhdr, titlesec, caption, xcolor, hyperref. All are in a standard TeX Live.
 - The source of Figure 1 is `../figures-src/loop.tex` (TikZ). It is not needed for the upload.
 
 ## Metadata
@@ -38,7 +38,7 @@ Language models now write a large share of new code and are also asked to write 
 
 **Comments**
 
-14 pages, 1 figure, 5 tables. Method, examples and tooling: https://github.com/Eris-Margeta/holy-trinity-testing
+8 pages, 1 figure, 5 tables. Method, examples and tooling: https://github.com/Eris-Margeta/holy-trinity-testing
 
 **ACM classes** (optional): D.2.4; D.2.5; F.3.1
 
@@ -51,7 +51,7 @@ Language models now write a large share of new code and are also asked to write 
 1. **Account.** Register at https://arxiv.org/user/register with name, e-mail and affiliation (tejl). Confirm the e-mail. Linking an ORCID iD is optional and helps.
 2. **Endorsement.** A first submission to a `cs` category normally needs an endorsement. Start a submission and choose `cs.SE`; if arXiv asks for endorsement it shows a six-character endorsement code and a link. Send that code to someone who is an established arXiv author in `cs.SE` (or the wider `cs` archive) and ask them to endorse at https://arxiv.org/auth/endorse. An institutional e-mail address sometimes gives automatic endorsement; a private address usually does not. The cross-list categories do not need separate endorsement in most cases, but arXiv will say so if they do.
 3. **Start the submission.** https://arxiv.org/submit, "Start a new submission". Confirm you are the author, choose the licence, choose primary category `cs.SE`, then add cross-list `cs.LO`.
-4. **Upload.** Upload the four files listed above (keep the `figures/` folder). Choose pdfLaTeX if asked for the compiler, and `main.tex` as the main file. Wait for the automatic compile and open the PDF it produces: check 14 pages, the logo on page 1, the figure on page 4 and the references.
+4. **Upload.** Upload the four files listed above (keep the `figures/` folder). Choose pdfLaTeX if asked for the compiler, and `main.tex` as the main file. Wait for the automatic compile and open the PDF it produces: check 8 pages, the logo on page 1, the figure on page 3 and the references.
 5. **Metadata.** Paste title, author, abstract and comments from this file. Do not use TeX commands in the abstract; "TLA+" as plain text is right.
 6. **Preview and submit.** Read the preview page. Submit. arXiv shows a submission identifier (`submit/NNNNNNN`). Moderation usually takes one or two working days; announcements go out Sunday to Thursday evening (US Eastern time).
 7. **After announcement.** Add the arXiv identifier and link to the repository README. For corrections, use "Replace" on the same entry; do not create a new submission.
