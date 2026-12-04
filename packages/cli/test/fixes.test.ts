@@ -212,9 +212,11 @@ test("7: table:<file> rows compare the model's printed table with the file, byte
 });
 
 // 8. Replay tests run with the gate.
+// The replay commands name this runtime by path: under bun there is no `node` next to it.
+const RT = JSON.stringify(process.execPath);
 test("8: replay columns run with check: pass command must pass, fail command must fail", () => {
   const root = fixture({
-    "trinity/expected.tsv": "lean/P.lean\t-\tgreen\nlean/P_Broken.lean\t-\tcex:error\tnode -e \"process.exit(0)\"\tnode -e \"process.exit(1)\"\n",
+    "trinity/expected.tsv": `lean/P.lean\t-\tgreen\nlean/P_Broken.lean\t-\tcex:error\t${RT} -e "process.exit(0)"\t${RT} -e "process.exit(1)"\n`,
     "trinity/lean/P.lean": "", "trinity/lean/P_Broken.lean": "",
   });
   try {
@@ -224,7 +226,7 @@ test("8: replay columns run with check: pass command must pass, fail command mus
     assert.equal(ok.results[1].status, "skip", "lean is not installed in this env");
     assert.deepEqual(ok.results[1].replays.map((r) => [r.expect, r.ok]), [["pass", true], ["fail", true]]);
 
-    writeFileSync(join(dir, "expected.tsv"), "lean/P_Broken.lean\t-\tcex:error\tnode -e \"process.exit(1)\"\t-\n");
+    writeFileSync(join(dir, "expected.tsv"), `lean/P_Broken.lean\t-\tcex:error\t${RT} -e "process.exit(1)"\t-\n`);
     const bad = runCheck({ dir, root, only: null, skipMissing: true, dryRun: false, env: { ...process.env, PATH: dirname(process.execPath) } });
     assert.equal(bad.results[0].status, "fail", "a failing replay fails the row even when the model is skipped");
     assert.match(formatCheck(bad.results), /replay .*expected to pass, exit 1/);

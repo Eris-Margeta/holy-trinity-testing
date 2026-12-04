@@ -6,6 +6,26 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-04
+
+Runs on npm and on Bun: one package, `npx holy-trinity` and `bunx holy-trinity`.
+
+### Added
+
+- `engines.bun` (`>=1.1`) next to `engines.node` (`>=18`).
+- `npm run test:bun`: the CLI test suite under `bun test` (46/46 on Bun 1.4.5).
+- `npm run smoke` (`scripts/smoke-pack.mjs`): `npm pack` and `bun pm pack` must ship the
+  same files; the tarball is installed with npm and with bun and run via `npx`, `bunx`
+  and `bunx --bun` (`--version`, `--help`, `init --dry-run`, `doctor`, and a bad
+  subcommand that must exit non-zero).
+- CI: a Bun job (suite + tarball smoke) next to the Node 18/20/22 matrix.
+- README: install via npm and via bun, side by side.
+
+### Fixed
+
+- Test 8 (replay columns) named `node` in its replay commands; it now names the running
+  runtime, so the suite also passes under Bun where no `node` sits next to `bun`.
+
 ## [0.1.1] - 2026-12-03
 
 Fixes from the first external user report: a user ran the CLI, the examples

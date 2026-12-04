@@ -1,6 +1,6 @@
 {
   "name": "holy-trinity",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TLA+, Lean and Bend2 applied to real code: find the interleaving, crash and boundary bugs that tests rarely reach. Assess fit, scaffold a trinity/ directory, gate it in CI, brief your coding agent.",
   "license": "MIT",
   "author": "Eris Margeta",
@@ -16,13 +16,29 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "bun": ">=1.1"
   },
   "scripts": {
     "sync": "node scripts/sync-skill.mjs",
     "build": "node scripts/sync-skill.mjs && tsc -p tsconfig.json",
     "test": "npm run build && node --test dist/test/*.test.js",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "test:bun": "npm run build && bun test dist/test/",
+    "smoke": "node scripts/smoke-pack.mjs"
+  },
+  "smoke": {
+    "run": [
+      [
+        "init",
+        "--cwd",
+        "{dir}",
+        "--dry-run"
+      ],
+      [
+        "doctor"
+      ]
+    ]
   },
   "repository": {
     "type": "git",
@@ -49,7 +65,10 @@
     "crash-safety",
     "ai-agents",
     "agent-skill",
-    "cli"
+    "cli",
+    "bun",
+    "bunx",
+    "npx"
   ],
   "devDependencies": {
     "@types/node": "^18.19.0",

@@ -16,8 +16,23 @@ npx holy-trinity agent     # skill + AGENTS.md section + prompt for your coding 
 npx holy-trinity check     # run the gate
 ```
 
-Node 18 or newer. No runtime dependencies, no network access, no telemetry.
+Node 18 or newer, or Bun 1.1 or newer. No runtime dependencies, no network access, no telemetry.
 Installed command: `trinity` (also `holy-trinity`).
+
+## Install: npm or bun
+
+The same package runs on Node 18+ and on Bun 1.1+; pick the tool you already use.
+
+| | npm (Node 18+) | bun (1.1+) |
+|---|---|---|
+| run once | `npx holy-trinity init` | `bunx holy-trinity init` |
+| run on the Bun runtime | | `bunx --bun holy-trinity init` |
+| add to a project | `npm install -D holy-trinity` | `bun add -d holy-trinity` |
+| install globally | `npm install -g holy-trinity` | `bun add -g holy-trinity` |
+
+Plain `bunx` honours the package's `#!/usr/bin/env node` line (Node when it is
+installed); `bunx --bun` runs it on Bun itself. Both are tested in CI, as is the
+packed tarball under `npx` and `bunx`.
 
 We make no promises about what you will find. Results depend on what you model
 and how faithfully.

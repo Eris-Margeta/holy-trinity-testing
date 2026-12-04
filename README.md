@@ -145,7 +145,8 @@ measure, is in [docs/case-studies.md](docs/case-studies.md).
 
 ## Quick start
 
-You need Node 18 or newer. The formal tools are installed separately, and
+You need Node 18 or newer, or Bun 1.1 or newer (`bunx holy-trinity init`;
+see [Install: npm or bun](packages/cli/README.md#install-npm-or-bun)). The formal tools are installed separately, and
 `doctor` tells you how.
 
 ```sh
