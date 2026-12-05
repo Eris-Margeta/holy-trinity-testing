@@ -9,15 +9,15 @@ This is the public ledger of real software that holy-trinity-testing has found d
 | Located | holy-trinity found the defect: a model checker counterexample, a broken property, or an unhandled edge case. |
 | Evidenced | A failing test proves it on the real code. Anything not proven is marked *likely*. |
 | Sealed | The SHA-256 of the exact report is published here, so the date and content can be proven later. |
-| Submitted | The report went to the maintainers through their own channel: private for security, a public issue otherwise. |
-| Embargoed | Security details stay private until a fix ships, or for at most 90 days. |
-| Disclosed | Once fixed, or after 90 days, the full report is published here and matches its seal. |
+| Submitted | The report went to the maintainers through their own channel: private for security, a public issue only for clearly harmless defects. |
+| Embargoed | Until a fix ships or the embargo ends, the ledger shows only the target and the seals: no details, counts or severities. |
+| Disclosed | Once fixed, or when the embargo ends, the full report is published here and matches its seal. |
 
 ## Ledger
 
-| Date | Target | Version | Confirmed | Likely | Edge cases (unhandled) | Security (private) | Public issues | Entry |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-05 | Dokploy | v0.31.8 | 23 | 5 | 152 (90) | 18 (3 critical, 3 high, 11 medium, 1 low) | 11 | [2026-12-dokploy](2026-12-dokploy/) |
+| Date | Target | Status | Public issues | Entry |
+|---|---|---|---|---|
+| 2026-12-05 | Dokploy | security reports sealed, under embargo | 11 | [2026-12-dokploy](2026-12-dokploy/) |
 
 ## How to verify a seal
 

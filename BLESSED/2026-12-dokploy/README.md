@@ -3,43 +3,40 @@
 | | |
 |---|---|
 | Target | [Dokploy](https://github.com/Dokploy/dokploy), open-source self-hosted PaaS |
-| Version | v0.31.8, source identical to canary `f053ecba146c` (2026-12-03) |
-| Reviewed | 2026-12-04, holy-trinity-testing (TLA+ leg; Lean 4 and Bend 2 not run on this pass) |
+| Reviewed | 2026-12-04, holy-trinity-testing |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
+| Status | Security reports filed privately with the maintainers, under embargo |
 
-## Result
+## Sealed security reports
 
-- **23 confirmed defects**, each proven by a failing test that was run.
-- **5 likely defects**, with code evidence but no end-to-end run.
-- **152 edge cases** mapped; **90** were unhandled.
-- Of these, **18 are security issues**: 3 critical, 3 high, 11 medium and 1 low by the reporter's CVSS 3.1 scores. They went to the maintainers privately. The other **11 are reliability bugs** with no security impact, filed as public issues.
+The reports went to the maintainers privately, through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. While they are under embargo, this page shows only their seals.
 
-## Security reports (private until fixed, or until 2027-03-05)
+A seal is the SHA-256 of a report's exact text. It reveals nothing about the content, and the commit that added it shows that the report existed on that date. Each report becomes public here once a fix ships, or when its embargo ends. At that point, anyone can check the published text against its seal:
 
-Filed through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. Details stay private. The SHA-256 below is the fingerprint of each report's exact text. When a report is published, anyone can check its text against this fingerprint. The full list is in [FINDINGS.sha256](FINDINGS.sha256).
+```bash
+sha256sum -c FINDINGS.sha256 --ignore-missing
+```
 
-The "private" links go to the evidence repository, which only its collaborators can open.
-
-| report | severity | CVSS | status | sha256 | evidence |
-|---|---|---|---|---|---|
-| ADV-07 | Critical | 9.9 | filed 2026-12-05 | `8847b40485f24f28…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-07.md) |
-| ADV-03 | Critical | 9.1 | filed 2026-12-05 | `69c64f5ccf48804d…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-03.md) |
-| ADV-06 | Critical | 9.1 | filed 2026-12-05 | `37ce46dac82c5fc1…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-06.md) |
-| ADV-04 | High | 8.8 | filed 2026-12-05 | `37ffec0a5a882ddd…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-04.md) |
-| ADV-01 | High | 8.0 | filed 2026-12-05 | `7f487a4ba774c403…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-01.md) |
-| ADV-05 | High | 7.7 | queued (GitHub allows 5 reports per day) | `3880808bfd9a65d2…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-05.md) |
-| ADV-08 | Medium | 6.5 | queued (GitHub allows 5 reports per day) | `b20e86168d58a0f1…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-08.md) |
-| ADV-12 | Medium | 6.3 | queued (GitHub allows 5 reports per day) | `9db46f79eedcf00b…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-12.md) |
-| ADV-15 | Medium | 5.4 | queued (GitHub allows 5 reports per day) | `d0c09e7f448299c0…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-15.md) |
-| ADV-09 | Medium | 5.3 | queued (GitHub allows 5 reports per day) | `f196807b8fe38289…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-09.md) |
-| ADV-11 | Medium | 5.0 | queued (GitHub allows 5 reports per day) | `e463622db335d305…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-11.md) |
-| ADV-10 | Medium | 4.7 | queued (GitHub allows 5 reports per day) | `ae1fbebb36254299…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-10.md) |
-| ADV-17 | Medium | 4.4 | queued (GitHub allows 5 reports per day) | `09697d0e0cbb1f6a…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-17.md) |
-| ADV-18 | Medium | 4.4 | queued (GitHub allows 5 reports per day) | `2c407d1513873fbf…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-18.md) |
-| ADV-14 | Medium | 4.3 | queued (GitHub allows 5 reports per day) | `e98a41a38101f9bb…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-14.md) |
-| ADV-16 | Medium | 4.3 | queued (GitHub allows 5 reports per day) | `62eb4f780a6dfd47…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-16.md) |
-| ADV-02 | Medium | 4.0 | queued (GitHub allows 5 reports per day) | `aecb983db3c093fc…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-02.md) |
-| ADV-13 | Low | 2.7 | queued (GitHub allows 5 reports per day) | `a1ffdc4b6efe586b…` | [private](https://github.com/Eris-Margeta/dokploy-trinity-review/blob/trinity/fable-20261204/trinity/disclosure/ADV-13.md) |
+| report | sha256 |
+|---|---|
+| ADV-01 | `7f487a4ba774c4037f3b6c5d9df7b759c34d3e5acbfbc6f128b30a8f2e042083` |
+| ADV-02 | `aecb983db3c093fcd5676557f14874495d4a4f6f81733361de6ccccc6e8f047a` |
+| ADV-03 | `69c64f5ccf48804d9defd29868f8dcc7acfad581915bf6007ef661ce287e9546` |
+| ADV-04 | `37ffec0a5a882ddd7ffa7ed8f5ce33188126d4f68351b284811be8ae89a5ab93` |
+| ADV-05 | `3880808bfd9a65d2b860da488cc5fbc7f38229c01133eeab6ff98e04c82ea06b` |
+| ADV-06 | `37ce46dac82c5fc1e454b87fc9c798e9791ade4a0ab556090229d417de9ed8eb` |
+| ADV-07 | `8847b40485f24f2814f5806e95d92047c9d0540b0a3a9fb6347f1201184f9572` |
+| ADV-08 | `b20e86168d58a0f13dd6805bce4b38aa42065dd39b5e22082ad99d058572f705` |
+| ADV-09 | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` |
+| ADV-10 | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` |
+| ADV-11 | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` |
+| ADV-12 | `9db46f79eedcf00beea7fbc91365f173c819a57a1086b0c5f0d5b526ba7b2f31` |
+| ADV-13 | `a1ffdc4b6efe586bf91418601cdbdb7cd5ed00ed2186cfd9abcb66c732e90c93` |
+| ADV-14 | `e98a41a38101f9bb70247df1c6bab296338c7aea01b0a06fde89a3079b1f2abd` |
+| ADV-15 | `d0c09e7f448299c018b5ac9b415267c9670e5142d84080466b904a423784ff76` |
+| ADV-16 | `62eb4f780a6dfd471a21cc4cf2e0210ec80d4e9e62fe603430849b7be0d0596f` |
+| ADV-17 | `09697d0e0cbb1f6a52136e570cace4cac728f63fff55c69c7f13b167015c5516` |
+| ADV-18 | `2c407d1513873fbf7546554281d9f429c8ae487bc4eaa110474ddd14c3621a25` |
 
 ## Public issues (reliability, no security impact)
 
@@ -61,6 +58,5 @@ Each issue includes the failing test.
 
 ## Disclosure
 
-- 2026-12-04: the findings summary was sent to Dokploy by e-mail. No exploit details were included, and there was no reply.
-- 2026-12-05: 5 security reports filed, the 11 public issues filed, and this page published.
-- 2027-03-05: any report still unfixed will be published in full here.
+- 2026-12-05: the security reports were filed privately, the public issues were filed, and the seals were published.
+- The details, counts and severities will be published here when fixed, or at the latest when each report's embargo ends.
