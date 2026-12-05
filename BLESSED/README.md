@@ -17,7 +17,7 @@ This is the public ledger of real software that holy-trinity-testing has found d
 
 | Date | Target | Status | Public issues | Entry |
 |---|---|---|---|---|
-| 2026-12-05 | Dokploy | security reports sealed, under embargo | 11 | [2026-12-dokploy](2026-12-dokploy/) |
+| 2026-12-05 | Dokploy | security reports sealed, 0 of 18 disclosed, rest under embargo | 11 | [2026-12-dokploy](2026-12-dokploy/) |
 
 ## How to verify a seal
 
