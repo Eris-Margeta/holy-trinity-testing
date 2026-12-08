@@ -29,12 +29,12 @@ The "private" links go to the evidence repository, which only its collaborators 
 | ADV-12 | — | — | filed 2026-12-07, under embargo until 2027-03-07 | `9db46f79eedcf00beea7fbc91365f173c819a57a1086b0c5f0d5b526ba7b2f31` | — |
 | ADV-15 | — | — | filed 2026-12-07, under embargo until 2027-03-07 | `d0c09e7f448299c018b5ac9b415267c9670e5142d84080466b904a423784ff76` | — |
 | ADV-09 | — | — | filed 2026-12-07, under embargo until 2027-03-07 | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` | — |
-| ADV-11 | — | — | not yet filed (queued) | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` | — |
-| ADV-10 | — | — | not yet filed (queued) | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` | — |
-| ADV-17 | — | — | not yet filed (queued) | `09697d0e0cbb1f6a52136e570cace4cac728f63fff55c69c7f13b167015c5516` | — |
+| ADV-11 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` | — |
+| ADV-10 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` | — |
+| ADV-17 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `09697d0e0cbb1f6a52136e570cace4cac728f63fff55c69c7f13b167015c5516` | — |
 | ADV-18 | — | — | not yet filed (queued) | `2c407d1513873fbf7546554281d9f429c8ae487bc4eaa110474ddd14c3621a25` | — |
-| ADV-14 | — | — | not yet filed (queued) | `e98a41a38101f9bb70247df1c6bab296338c7aea01b0a06fde89a3079b1f2abd` | — |
-| ADV-16 | — | — | not yet filed (queued) | `62eb4f780a6dfd471a21cc4cf2e0210ec80d4e9e62fe603430849b7be0d0596f` | — |
+| ADV-14 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `e98a41a38101f9bb70247df1c6bab296338c7aea01b0a06fde89a3079b1f2abd` | — |
+| ADV-16 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `62eb4f780a6dfd471a21cc4cf2e0210ec80d4e9e62fe603430849b7be0d0596f` | — |
 | ADV-02 | — | — | not yet filed (queued) | `aecb983db3c093fcd5676557f14874495d4a4f6f81733361de6ccccc6e8f047a` | — |
 | ADV-13 | — | — | not yet filed (queued) | `a1ffdc4b6efe586bf91418601cdbdb7cd5ed00ed2186cfd9abcb66c732e90c93` | — |
 
