@@ -32,11 +32,11 @@ The "private" links go to the evidence repository, which only its collaborators 
 | ADV-11 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` | — |
 | ADV-10 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` | — |
 | ADV-17 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `09697d0e0cbb1f6a52136e570cace4cac728f63fff55c69c7f13b167015c5516` | — |
-| ADV-18 | — | — | not yet filed (queued) | `2c407d1513873fbf7546554281d9f429c8ae487bc4eaa110474ddd14c3621a25` | — |
+| ADV-18 | — | — | filed 2026-12-09, under embargo until 2027-03-09 | `2c407d1513873fbf7546554281d9f429c8ae487bc4eaa110474ddd14c3621a25` | — |
 | ADV-14 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `e98a41a38101f9bb70247df1c6bab296338c7aea01b0a06fde89a3079b1f2abd` | — |
 | ADV-16 | — | — | filed 2026-12-08, under embargo until 2027-03-08 | `62eb4f780a6dfd471a21cc4cf2e0210ec80d4e9e62fe603430849b7be0d0596f` | — |
-| ADV-02 | — | — | not yet filed (queued) | `aecb983db3c093fcd5676557f14874495d4a4f6f81733361de6ccccc6e8f047a` | — |
-| ADV-13 | — | — | not yet filed (queued) | `a1ffdc4b6efe586bf91418601cdbdb7cd5ed00ed2186cfd9abcb66c732e90c93` | — |
+| ADV-02 | — | — | filed 2026-12-09, under embargo until 2027-03-09 | `aecb983db3c093fcd5676557f14874495d4a4f6f81733361de6ccccc6e8f047a` | — |
+| ADV-13 | — | — | filed 2026-12-09, under embargo until 2027-03-09 | `a1ffdc4b6efe586bf91418601cdbdb7cd5ed00ed2186cfd9abcb66c732e90c93` | — |
 
 ## Public issues (reliability, no security impact)
 
