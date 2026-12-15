@@ -1,3 +1,4 @@
+<!-- blessed-reveal v2: generated from the state file by the daily job; edit the state, not this page -->
 # ARTEX, December 2026
 
 | | |
@@ -10,7 +11,7 @@
 
 ## Security reports
 
-Each report goes to its maintainers through the channel that project asks for. A seal is the SHA-256 of the exact text that was sent: it reveals nothing, and the commit that added it shows that the text existed on that date. Only texts that were actually sent are sealed. Details are published only after a fix ships or the embargo ends.
+Each report goes to its maintainers through the channel that project asks for. A seal is the SHA-256 of the exact text that was sent: it reveals nothing, and the commit that added it shows that the text existed on that date. Only texts that were actually sent are sealed. Details are published only after a fix ships or the embargo ends. This page is updated by a daily job.
 
 To check a published report against its seal, save it as `<report>.md` in this folder and run:
 
@@ -24,7 +25,7 @@ sha256sum -c FINDINGS.sha256 --ignore-missing
 
 ## Public issues (reliability, no security impact)
 
-Each issue includes the failing test. Its text is sealed too (`FINDINGS.sha256`).
+Each issue includes the failing test. Its text is sealed too (`FINDINGS.sha256`); state is read from GitHub by the daily job.
 
 1 filed, 0 fixed, 1 open.
 
