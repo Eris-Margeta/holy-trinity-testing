@@ -22,7 +22,7 @@ This is the public ledger of real software that holy-trinity-testing has found d
 | Date | Target | Security reports | Public issues | Entry |
 |---|---|---|---|---|
 | 2026-12-05 | Dokploy | 18 of 18 submitted, 1 fixed upstream (0 released), 0 published | 11 filed, 9 fixed, 2 open | [2026-12-dokploy](2026-12-dokploy/) |
-| 2026-12-06 | Kubernetes, with Kyverno and cert-manager | 1 of 1 submitted, 0 fixed upstream (0 released), 0 published | 3 filed, 0 fixed, 3 open | [2026-12-kubernetes](2026-12-kubernetes/) |
+| 2026-12-06 | Kubernetes, with Kyverno and cert-manager | 2 of 2 submitted, 0 fixed upstream (0 released), 0 published | 3 filed, 0 fixed, 3 open | [2026-12-kubernetes](2026-12-kubernetes/) |
 
 ## How to verify a seal
 
