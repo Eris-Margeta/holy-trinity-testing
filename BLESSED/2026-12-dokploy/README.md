@@ -6,11 +6,11 @@
 | Target | [Dokploy](https://github.com/Dokploy/dokploy), open-source self-hosted PaaS |
 | Reviewed | 2026-12-04, holy-trinity-testing |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
-| Status | 18 of 18 security reports submitted, 0 fixed, 0 published here; details stay under embargo until fixed or 90 days after filing |
+| Status | 18 of 18 security reports submitted, 1 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
 
 ## Security reports
 
-The reports went to the maintainers privately, through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. A seal is the SHA-256 of a report's exact text: it reveals nothing, and the commit that added it shows that the report existed on that date. A report's severity, CVSS and advisory are shown once the vendor has published a fix, or once that report's 90-day embargo has ended. "Fixed" is filled in only when the fix is public (a published GitHub advisory, or a release or commit the vendor names). This page is updated by a daily job.
+The reports went to the maintainers privately, through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. A seal is the SHA-256 of a report's exact text: it reveals nothing, and the commit that added it shows that the report existed on that date. A report's severity, CVSS and advisory are shown once the vendor has published a fix, or once that report's 90-day embargo has ended. "Fixed upstream" means the fix is in the vendor's public code and we verified it; "released" means it is in a release. This page is updated by a daily job.
 
 To check a published report against its seal, save it as `<report>.md` in this folder and run:
 
@@ -30,7 +30,7 @@ The "private" links go to the evidence repository, which only its collaborators 
 | ADV-06 | 2026-12-05 | yes | no public fix yet | 2027-03-05 | — | — | `37ce46dac82c5fc1e454b87fc9c798e9791ade4a0ab556090229d417de9ed8eb` | — |
 | ADV-07 | 2026-12-05 | yes | no public fix yet | 2027-03-05 | — | — | `8847b40485f24f2814f5806e95d92047c9d0540b0a3a9fb6347f1201184f9572` | — |
 | ADV-08 | 2026-12-07 | yes | no public fix yet | 2027-03-07 | — | — | `b20e86168d58a0f13dd6805bce4b38aa42065dd39b5e22082ad99d058572f705` | — |
-| ADV-09 | 2026-12-07 | yes | no public fix yet | 2027-03-07 | — | — | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` | — |
+| ADV-09 | 2026-12-07 | yes | yes: fixed upstream on 2026-12-14 (verified by our test), not yet released | 2027-03-07 | — | — | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` | — |
 | ADV-10 | 2026-12-08 | yes | no public fix yet | 2027-03-08 | — | — | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` | — |
 | ADV-11 | 2026-12-08 | yes | no public fix yet | 2027-03-08 | — | — | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` | — |
 | ADV-12 | 2026-12-07 | yes | no public fix yet | 2027-03-07 | — | — | `9db46f79eedcf00beea7fbc91365f173c819a57a1086b0c5f0d5b526ba7b2f31` | — |
@@ -67,4 +67,5 @@ Each issue includes the failing test. State is read from GitHub by the daily job
 - 2026-12-05: the first security reports filed privately, the 11 public issues filed, the seals published.
 - 2026-12-05 to 2026-12-09: all 18 security reports submitted through GitHub private vulnerability reporting.
 - 2026-12-14: Dokploy merged fixes for 9 of the 11 public issues.
-- Every report's embargo ends 90 days after its own filing date. Severity is shown as each report is fixed or its embargo ends.
+- 2026-12-14: ADV-09 fixed upstream (verified by our test), not yet released.
+- Every report's embargo ends 90 days after its own filing date. Severity is shown once the vendor publishes or its embargo ends.

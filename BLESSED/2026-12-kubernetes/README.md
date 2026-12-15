@@ -8,7 +8,7 @@
 | Plugins in scope | [Kyverno](https://github.com/kyverno/kyverno) v1.20.0 (`f666af06`), [cert-manager](https://github.com/cert-manager/cert-manager) v1.21.3 (`925c2228`), [Cilium](https://github.com/cilium/cilium) v1.20.5 (`15012141`) |
 | Reviewed | 2026-12-05 to 2026-12-06, holy-trinity-testing (legs that ran: TLA+, Lean 4, Bend 2) |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
-| Status | 1 of 2 security reports submitted (1 unverified), 0 fixed, 0 published here; details stay under embargo until fixed or 90 days after filing |
+| Status | 1 of 1 security reports submitted, 0 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
 
 ## Security reports
 
@@ -22,7 +22,6 @@ sha256sum -c FINDINGS.sha256 --ignore-missing
 
 | report | project | filed | submitted | fixed | embargo ends | severity | CVSS | sha256 |
 |---|---|---|---|---|---|---|---|---|
-| R-01 | Kubernetes | — | unverified: e-mail to the Kubernetes security team drafted 2026-12-06; sending not verified | — | — | — | — | — |
 | R-04 | Kyverno | 2026-12-06 | yes | no public fix yet | 2027-03-06 | — | — | `2447133bd91d8fda3f879c870b027be24db284485c1fc32e3d46472a97f99814` |
 
 ## Public issues (reliability, no security impact)
