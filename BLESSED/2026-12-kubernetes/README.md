@@ -8,7 +8,7 @@
 | Plugins in scope | [Kyverno](https://github.com/kyverno/kyverno) v1.20.0 (`f666af06`), [cert-manager](https://github.com/cert-manager/cert-manager) v1.21.3 (`925c2228`), [Cilium](https://github.com/cilium/cilium) v1.20.5 (`15012141`) |
 | Reviewed | 2026-12-05 to 2026-12-06, holy-trinity-testing (legs that ran: TLA+, Lean 4, Bend 2) |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
-| Status | 1 of 2 security reports submitted (1 unverified), 0 fixed, 0 published here; details stay under embargo until fixed or 90 days after filing |
+| Status | 1 of 2 security reports submitted (1 unverified), 0 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
 
 ## Security reports
 
