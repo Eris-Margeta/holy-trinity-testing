@@ -8,7 +8,7 @@
 | Plugins in scope | [Kyverno](https://github.com/kyverno/kyverno) v1.20.0 (`f666af06`), [cert-manager](https://github.com/cert-manager/cert-manager) v1.21.3 (`925c2228`), [Cilium](https://github.com/cilium/cilium) v1.20.5 (`15012141`) |
 | Reviewed | 2026-12-05 to 2026-12-06, holy-trinity-testing (legs that ran: TLA+, Lean 4, Bend 2) |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
-| Status | 1 of 1 security reports submitted, 0 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
+| Status | 2 of 2 security reports submitted, 0 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
 
 ## Security reports
 
@@ -22,6 +22,7 @@ sha256sum -c FINDINGS.sha256 --ignore-missing
 
 | report | project | filed | submitted | fixed | embargo ends | severity | CVSS | sha256 |
 |---|---|---|---|---|---|---|---|---|
+| R-01 | Kubernetes | 2026-12-06 | yes | no public fix yet | 2027-03-06 | — | — | `879b13fc8adb7d82b0cd94aa1ddeea9a5df224e30cc37c0b8ea73650e5c84948` |
 | R-04 | Kyverno | 2026-12-06 | yes | no public fix yet | 2027-03-06 | — | — | `2447133bd91d8fda3f879c870b027be24db284485c1fc32e3d46472a97f99814` |
 
 ## Public issues (reliability, no security impact)
@@ -39,6 +40,6 @@ Each issue includes the failing test. Its text is sealed too (`FINDINGS.sha256`)
 ## Disclosure
 
 - 2026-12-06: report texts sealed (private record, timestamped with OpenTimestamps).
-- 2026-12-06: the Kyverno report submitted through GitHub private vulnerability reporting; the three public issues filed.
+- 2026-12-06: the Kyverno report submitted through GitHub private vulnerability reporting, the Kubernetes report submitted privately; the three public issues filed.
 - 2026-12-15: seals of the sent texts published here.
 - Every report's embargo ends 90 days after its own filing date, or on the date the vendor sets.
