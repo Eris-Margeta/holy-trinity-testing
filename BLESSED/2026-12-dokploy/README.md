@@ -10,7 +10,7 @@
 
 ## Security reports
 
-The reports went to the maintainers privately, through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. A seal is the SHA-256 of a report's exact text: it reveals nothing, and the commit that added it shows that the report existed on that date. A report's severity, CVSS and advisory are shown once the vendor has published a fix, or once that report's 90-day embargo has ended. "Fixed" is filled in only when the fix is public (a published GitHub advisory, or a release or commit the vendor names). This page is updated by a daily job.
+The reports went to the maintainers privately, through GitHub private vulnerability reporting, as Dokploy's SECURITY.md asks. A seal is the SHA-256 of a report's exact text: it reveals nothing, and the commit that added it shows that the report existed on that date. A report's severity, CVSS and advisory are shown once the vendor has published a fix, or once that report's 90-day embargo has ended. "Fixed upstream" means the fix is in the vendor's public code and we verified it; "released" means it is in a release. This page is updated by a daily job.
 
 To check a published report against its seal, save it as `<report>.md` in this folder and run:
 
@@ -67,4 +67,5 @@ Each issue includes the failing test. State is read from GitHub by the daily job
 - 2026-12-05: the first security reports filed privately, the 11 public issues filed, the seals published.
 - 2026-12-05 to 2026-12-09: all 18 security reports submitted through GitHub private vulnerability reporting.
 - 2026-12-14: Dokploy merged fixes for 9 of the 11 public issues.
-- Every report's embargo ends 90 days after its own filing date. Severity is shown as each report is fixed or its embargo ends.
+- 2026-12-14: ADV-09 fixed upstream (verified by our test), not yet released.
+- Every report's embargo ends 90 days after its own filing date. Severity is shown once the vendor publishes or its embargo ends.
