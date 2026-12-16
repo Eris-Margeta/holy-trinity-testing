@@ -27,11 +27,11 @@ sha256sum -c FINDINGS.sha256 --ignore-missing
 
 Each issue includes the failing test. Its text is sealed too (`FINDINGS.sha256`); state is read from GitHub by the daily job.
 
-1 filed, 0 fixed, 1 open.
+1 filed, 1 fixed, 0 open.
 
 | ref | issue | title | state | sha256 |
 |---|---|---|---|---|
-| R-02 | [ARTEX#1542](https://github.com/BaaRai/ARTEX/issues/1542) | Worker keeps running after its intent claim expires when heartbeats fail | open | `49e17755e672a3f15f5348250b6dcf127efa3edac8c23d99775da6d0e3c69d1c` |
+| R-02 | [ARTEX#1542](https://github.com/BaaRai/ARTEX/issues/1542) | Worker keeps running after its intent claim expires when heartbeats fail | fixed: [PR #1546](https://github.com/BaaRai/ARTEX/pull/1546), merged 2026-12-16, not in a release yet | `49e17755e672a3f15f5348250b6dcf127efa3edac8c23d99775da6d0e3c69d1c` |
 
 ## Disclosure
 
