@@ -6,7 +6,7 @@
 | Target | [Dokploy](https://github.com/Dokploy/dokploy), open-source self-hosted PaaS |
 | Reviewed | 2026-12-04, holy-trinity-testing |
 | Reviewer | Eris Margeta Kurdali ([@Eris-Margeta](https://github.com/Eris-Margeta)), TEJL |
-| Status | 18 of 18 security reports submitted, 1 fixed upstream (0 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
+| Status | 18 of 18 security reports submitted, 1 fixed upstream (1 released), 0 published here; details stay under embargo until the vendor publishes or 90 days after filing |
 
 ## Security reports
 
@@ -30,7 +30,7 @@ The "private" links go to the evidence repository, which only its collaborators 
 | ADV-06 | 2026-12-05 | yes | no public fix yet | 2027-03-05 | — | — | `37ce46dac82c5fc1e454b87fc9c798e9791ade4a0ab556090229d417de9ed8eb` | — |
 | ADV-07 | 2026-12-05 | yes | no public fix yet | 2027-03-05 | — | — | `8847b40485f24f2814f5806e95d92047c9d0540b0a3a9fb6347f1201184f9572` | — |
 | ADV-08 | 2026-12-07 | yes | no public fix yet | 2027-03-07 | — | — | `b20e86168d58a0f13dd6805bce4b38aa42065dd39b5e22082ad99d058572f705` | — |
-| ADV-09 | 2026-12-07 | yes | yes: fixed upstream on 2026-12-14 (verified by our test), not yet released | 2027-03-07 | — | — | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` | — |
+| ADV-09 | 2026-12-07 | yes | yes: fixed in v0.31.13 (verified by our test) | 2027-03-07 | — | — | `f196807b8fe382890f62865708df69bf775308ba7f5ca6ba06a64aeb5fdd4a80` | — |
 | ADV-10 | 2026-12-08 | yes | no public fix yet | 2027-03-08 | — | — | `ae1fbebb36254299a8f37a6901f83132bdb9501df22193abced2f2a11c8eaf2b` | — |
 | ADV-11 | 2026-12-08 | yes | no public fix yet | 2027-03-08 | — | — | `e463622db335d305229bb0d09e848f0a94da741527dfed794d00a8d83219f4ce` | — |
 | ADV-12 | 2026-12-07 | yes | no public fix yet | 2027-03-07 | — | — | `9db46f79eedcf00beea7fbc91365f173c819a57a1086b0c5f0d5b526ba7b2f31` | — |
@@ -49,16 +49,16 @@ Each issue includes the failing test. State is read from GitHub by the daily job
 
 | ref | issue | title | state |
 |---|---|---|---|
-| D-01 | [#6235](https://github.com/Dokploy/dokploy/issues/6235) | Web-server restore deletes the Dokploy data directory before validating the backup archive | fixed: [PR #6246](https://github.com/Dokploy/dokploy/pull/6246), merged 2026-12-14, not in a release yet |
-| D-03 | [#6236](https://github.com/Dokploy/dokploy/issues/6236) | MySQL/MariaDB restore reports success when download, decrypt or gunzip fails | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, not in a release yet |
+| D-01 | [#6235](https://github.com/Dokploy/dokploy/issues/6235) | Web-server restore deletes the Dokploy data directory before validating the backup archive | fixed: [PR #6246](https://github.com/Dokploy/dokploy/pull/6246), merged 2026-12-14, released in v0.31.13 |
+| D-03 | [#6236](https://github.com/Dokploy/dokploy/issues/6236) | MySQL/MariaDB restore reports success when download, decrypt or gunzip fails | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, released in v0.31.13 |
 | D-02 | [#6237](https://github.com/Dokploy/dokploy/issues/6237) | Volume-backup retention deletes the wrong backups when one volume name is a prefix of another | open |
-| D-04 | [#6238](https://github.com/Dokploy/dokploy/issues/6238) | libsql backup exits 0 when tar fails, so an empty archive is counted as a good backup | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, not in a release yet |
-| D-07 | [#6239](https://github.com/Dokploy/dokploy/issues/6239) | Scheduled backups keep the database password from when the job was scheduled | fixed: [PR #6256](https://github.com/Dokploy/dokploy/pull/6256), merged 2026-12-14, not in a release yet |
-| D-08 | [#6240](https://github.com/Dokploy/dokploy/issues/6240) | Concurrent web-server backups write to the same /tmp/database.sql | fixed: [PR #6257](https://github.com/Dokploy/dokploy/pull/6257), merged 2026-12-14, not in a release yet |
-| C-03 | [#6241](https://github.com/Dokploy/dokploy/issues/6241) | Application deleted during its build still gets its swarm service created | fixed: [PR #6325](https://github.com/Dokploy/dokploy/pull/6325), merged 2026-12-14, not in a release yet |
-| C-04 | [#6242](https://github.com/Dokploy/dokploy/issues/6242) | "Kill build" interrupts every docker build/compose process on the host | fixed: [PR #6325](https://github.com/Dokploy/dokploy/pull/6325), merged 2026-12-14, not in a release yet |
-| C-01 | [#6243](https://github.com/Dokploy/dokploy/issues/6243) | Preview deploy stays 'running' (or a live build is marked 'error') when the PR comment call fails | fixed: [PR #6258](https://github.com/Dokploy/dokploy/pull/6258), merged 2026-12-14, not in a release yet |
-| C-02 | [#6244](https://github.com/Dokploy/dokploy/issues/6244) | Preview deployment stays 'running' after a restart mid-job | fixed: [PR #6272](https://github.com/Dokploy/dokploy/pull/6272), merged 2026-12-14, not in a release yet |
+| D-04 | [#6238](https://github.com/Dokploy/dokploy/issues/6238) | libsql backup exits 0 when tar fails, so an empty archive is counted as a good backup | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, released in v0.31.13 |
+| D-07 | [#6239](https://github.com/Dokploy/dokploy/issues/6239) | Scheduled backups keep the database password from when the job was scheduled | fixed: [PR #6256](https://github.com/Dokploy/dokploy/pull/6256), merged 2026-12-14, released in v0.31.13 |
+| D-08 | [#6240](https://github.com/Dokploy/dokploy/issues/6240) | Concurrent web-server backups write to the same /tmp/database.sql | fixed: [PR #6257](https://github.com/Dokploy/dokploy/pull/6257), merged 2026-12-14, released in v0.31.13 |
+| C-03 | [#6241](https://github.com/Dokploy/dokploy/issues/6241) | Application deleted during its build still gets its swarm service created | fixed: [PR #6325](https://github.com/Dokploy/dokploy/pull/6325), merged 2026-12-14, released in v0.31.13 |
+| C-04 | [#6242](https://github.com/Dokploy/dokploy/issues/6242) | "Kill build" interrupts every docker build/compose process on the host | fixed: [PR #6325](https://github.com/Dokploy/dokploy/pull/6325), merged 2026-12-14, released in v0.31.13 |
+| C-01 | [#6243](https://github.com/Dokploy/dokploy/issues/6243) | Preview deploy stays 'running' (or a live build is marked 'error') when the PR comment call fails | fixed: [PR #6258](https://github.com/Dokploy/dokploy/pull/6258), merged 2026-12-14, released in v0.31.13 |
+| C-02 | [#6244](https://github.com/Dokploy/dokploy/issues/6244) | Preview deployment stays 'running' after a restart mid-job | fixed: [PR #6272](https://github.com/Dokploy/dokploy/pull/6272), merged 2026-12-14, released in v0.31.13 |
 | D-05 | [#6245](https://github.com/Dokploy/dokploy/issues/6245) | Docker registry webhook never matches image tags of 1-5 digits | open |
 
 ## Disclosure
