@@ -45,13 +45,13 @@ The "private" links go to the evidence repository, which only its collaborators 
 
 Each issue includes the failing test. State is read from GitHub by the daily job.
 
-11 filed, 9 fixed, 2 open.
+11 filed, 11 fixed, 0 open.
 
 | ref | issue | title | state |
 |---|---|---|---|
 | D-01 | [#6235](https://github.com/Dokploy/dokploy/issues/6235) | Web-server restore deletes the Dokploy data directory before validating the backup archive | fixed: [PR #6246](https://github.com/Dokploy/dokploy/pull/6246), merged 2026-12-14, released in v0.31.13 |
 | D-03 | [#6236](https://github.com/Dokploy/dokploy/issues/6236) | MySQL/MariaDB restore reports success when download, decrypt or gunzip fails | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, released in v0.31.13 |
-| D-02 | [#6237](https://github.com/Dokploy/dokploy/issues/6237) | Volume-backup retention deletes the wrong backups when one volume name is a prefix of another | open |
+| D-02 | [#6237](https://github.com/Dokploy/dokploy/issues/6237) | Volume-backup retention deletes the wrong backups when one volume name is a prefix of another | fixed: [PR #6251](https://github.com/Dokploy/dokploy/pull/6251), merged 2026-12-24, released in v0.32.0 |
 | D-04 | [#6238](https://github.com/Dokploy/dokploy/issues/6238) | libsql backup exits 0 when tar fails, so an empty archive is counted as a good backup | fixed: [PR #6255](https://github.com/Dokploy/dokploy/pull/6255), merged 2026-12-14, released in v0.31.13 |
 | D-07 | [#6239](https://github.com/Dokploy/dokploy/issues/6239) | Scheduled backups keep the database password from when the job was scheduled | fixed: [PR #6256](https://github.com/Dokploy/dokploy/pull/6256), merged 2026-12-14, released in v0.31.13 |
 | D-08 | [#6240](https://github.com/Dokploy/dokploy/issues/6240) | Concurrent web-server backups write to the same /tmp/database.sql | fixed: [PR #6257](https://github.com/Dokploy/dokploy/pull/6257), merged 2026-12-14, released in v0.31.13 |
@@ -59,7 +59,7 @@ Each issue includes the failing test. State is read from GitHub by the daily job
 | C-04 | [#6242](https://github.com/Dokploy/dokploy/issues/6242) | "Kill build" interrupts every docker build/compose process on the host | fixed: [PR #6325](https://github.com/Dokploy/dokploy/pull/6325), merged 2026-12-14, released in v0.31.13 |
 | C-01 | [#6243](https://github.com/Dokploy/dokploy/issues/6243) | Preview deploy stays 'running' (or a live build is marked 'error') when the PR comment call fails | fixed: [PR #6258](https://github.com/Dokploy/dokploy/pull/6258), merged 2026-12-14, released in v0.31.13 |
 | C-02 | [#6244](https://github.com/Dokploy/dokploy/issues/6244) | Preview deployment stays 'running' after a restart mid-job | fixed: [PR #6272](https://github.com/Dokploy/dokploy/pull/6272), merged 2026-12-14, released in v0.31.13 |
-| D-05 | [#6245](https://github.com/Dokploy/dokploy/issues/6245) | Docker registry webhook never matches image tags of 1-5 digits | open |
+| D-05 | [#6245](https://github.com/Dokploy/dokploy/issues/6245) | Docker registry webhook never matches image tags of 1-5 digits | fixed: [PR #6261](https://github.com/Dokploy/dokploy/pull/6261), merged 2026-12-24, released in v0.32.0 |
 
 ## Disclosure
 
